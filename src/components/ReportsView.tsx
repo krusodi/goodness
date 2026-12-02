@@ -42,11 +42,12 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
   } = useApp();
 
   // Active Report Sub-tab:
-  // 1: individual (รายงานนักเรียน รายบุคคล)
-  // 2: daily (รายงานรายวัน)
-  // 3: monthly (รายงานรายเดือน)
-  // 4: monthly_summary (สรุปคะแนนประจำเดือน - อันดับ)
-  const [reportType, setReportType] = useState<'individual' | 'daily' | 'monthly' | 'monthly_summary'>('individual');
+  // 1: individual (1. ราย(บุคคล))
+  // 2: daily (2. ราย(วัน))
+  // 3: monthly (3. ราย(เดือน))
+  // 4: monthly_summary (4. สรุปจัด(อันดับ))
+  // 5: cumulative_range (5.คะแนนรวม ตั้งแต่เดือน จนถึง เดือน)
+  const [reportType, setReportType] = useState<'individual' | 'daily' | 'monthly' | 'monthly_summary' | 'cumulative_range'>('individual');
 
   // Signature Settings Modal State
   const [signatureModalOpen, setSignatureModalOpen] = useState(false);
@@ -73,6 +74,15 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
   // Monthly Summary Leaderboard State
   const [summaryYear, setSummaryYear] = useState<string>(settings.academic_year || '2569');
   const [summaryMonth, setSummaryMonth] = useState<string>('10');
+
+  // Cumulative Range Summary State (5.คะแนนรวม: ตั้งแต่เดือน - จนถึงเดือน)
+  const defaultRangeYear = settings.academic_year || (new Date().getFullYear() + 543).toString();
+  const defaultEndMonth = String(new Date().getMonth() + 1).padStart(2, '0');
+  const [rangeStartMonth, setRangeStartMonth] = useState<string>('01');
+  const [rangeStartYear, setRangeStartYear] = useState<string>(defaultRangeYear);
+  const [rangeEndMonth, setRangeEndMonth] = useState<string>(defaultEndMonth);
+  const [rangeEndYear, setRangeEndYear] = useState<string>(defaultRangeYear);
+  const [rangeSortBy, setRangeSortBy] = useState<'rank' | 'student_no'>('rank');
 
   // Current selected student
   const currentStudent = students.find((s) => s.id === selectedStudentId);
@@ -111,6 +121,72 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
 
   // Monthly Summaries (Leaderboard)
   const monthlySummaries = getSummaries(summaryMonth, summaryYear);
+
+  // Cumulative Month-Range Summaries (5.คะแนนรวม)
+  const toCeYear = (yrStr: string) => {
+    const num = parseInt(yrStr, 10);
+    if (isNaN(num)) return new Date().getFullYear();
+    return num > 2400 ? num - 543 : num;
+  };
+  const startYmKey = toCeYear(rangeStartYear) * 100 + (parseInt(rangeStartMonth, 10) || 1);
+  const endYmKey = toCeYear(rangeEndYear) * 100 + (parseInt(rangeEndMonth, 10) || 12);
+  const isRangeReversed = startYmKey > endYmKey;
+  const minYmKey = Math.min(startYmKey, endYmKey);
+  const maxYmKey = Math.max(startYmKey, endYmKey);
+
+  const rangeFilteredRecords = records.filter((rec) => {
+    const parts = (rec.record_date || '').split('-');
+    if (parts.length < 2) return false;
+    const recYearNum = parseInt(parts[0], 10);
+    const recMonthNum = parseInt(parts[1], 10);
+    if (isNaN(recYearNum) || isNaN(recMonthNum)) return false;
+    const recCeYear = recYearNum > 2400 ? recYearNum - 543 : recYearNum;
+    const recYmKey = recCeYear * 100 + recMonthNum;
+    return recYmKey >= minYmKey && recYmKey <= maxYmKey;
+  });
+
+  const rangeRankedSummaries = students
+    .map((student) => {
+      const studentRecs = rangeFilteredRecords.filter(
+        (rec) => rec.student_id === student.id || rec.student_no === student.student_no
+      );
+      const meritRecs = studentRecs.filter((r) => r.category === 'merit');
+      const demeritRecs = studentRecs.filter((r) => r.category === 'demerit');
+      const merit_score = meritRecs.reduce((sum, r) => sum + r.score, 0);
+      const demerit_score = demeritRecs.reduce((sum, r) => sum + r.score, 0);
+      const net_score = merit_score - demerit_score;
+
+      return {
+        student,
+        merit_score,
+        demerit_score,
+        net_score,
+        merit_count: meritRecs.length,
+        demerit_count: demeritRecs.length,
+        total_records: studentRecs.length,
+        rank: 1
+      };
+    })
+    .sort((a, b) => {
+      if (b.net_score !== a.net_score) return b.net_score - a.net_score;
+      if (b.merit_score !== a.merit_score) return b.merit_score - a.merit_score;
+      return a.student.student_no - b.student.student_no;
+    })
+    .map((item, idx) => ({
+      ...item,
+      rank: idx + 1
+    }));
+
+  const rangeSummaries =
+    rangeSortBy === 'student_no'
+      ? [...rangeRankedSummaries].sort((a, b) => a.student.student_no - b.student.student_no)
+      : rangeRankedSummaries;
+
+  const rangeTotalMerit = rangeRankedSummaries.reduce((acc, s) => acc + s.merit_score, 0);
+  const rangeTotalDemerit = rangeRankedSummaries.reduce((acc, s) => acc + s.demerit_score, 0);
+  const rangeTotalNet = rangeRankedSummaries.reduce((acc, s) => acc + s.net_score, 0);
+  const rangeStartLabel = `${THAI_MONTHS.find((m) => m.value === rangeStartMonth)?.label || rangeStartMonth} ${rangeStartYear}`;
+  const rangeEndLabel = `${THAI_MONTHS.find((m) => m.value === rangeEndMonth)?.label || rangeEndMonth} ${rangeEndYear}`;
 
   // Daily score totals
   const dailyMeritScore = dailyRecords.filter((r) => r.category === 'merit').reduce((acc, r) => acc + r.score, 0);
@@ -151,10 +227,15 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
       filename = `รายงานพฤติกรรมประจำเดือน_${monthlyMonth}_${monthlyYear}`;
     } else if (reportType === 'monthly_summary') {
       filename = `รายงานสรุปอันดับคะแนนประจำเดือน_${summaryMonth}_${summaryYear}`;
+    } else if (reportType === 'cumulative_range') {
+      filename = `รายงานคะแนนรวม_${rangeStartMonth}_${rangeStartYear}_ถึง_${rangeEndMonth}_${rangeEndYear}`;
     }
     exportElementToWord('reports-printable-area', filename, {
       title: filename,
-      isLandscape: reportType === 'monthly_summary' || reportType === 'monthly'
+      isLandscape:
+        reportType === 'monthly_summary' ||
+        reportType === 'monthly' ||
+        reportType === 'cumulative_range'
     });
   };
 
@@ -273,6 +354,18 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
           <Trophy className="w-4 h-4" />
           <span>4. สรุปจัด(อันดับ)</span>
         </button>
+
+        <button
+          onClick={() => setReportType('cumulative_range')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+            reportType === 'cumulative_range'
+              ? 'bg-emerald-600 text-white shadow-xs'
+              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+          }`}
+        >
+          <TrendingUp className="w-4 h-4" />
+          <span>5.คะแนนรวม</span>
+        </button>
       </div>
 
       {/* Printable Report Wrapper Container */}
@@ -286,6 +379,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
           {reportType === 'daily' && `รายงานบันทึกพฤติกรรมความดีและความประพฤติ ประจำ${getThaiFormattedDate(dailyDate)} (${dailyDate})`}
           {reportType === 'monthly' && `รายงานบันทึกพฤติกรรมความดี ประจำเดือน ${THAI_MONTHS.find(m => m.value === monthlyMonth)?.label} ปี พ.ศ. ${monthlyYear}`}
           {reportType === 'monthly_summary' && `รายงานสรุปผลคะแนนและอันดับความดี ประจำเดือน ${THAI_MONTHS.find(m => m.value === summaryMonth)?.label} ปี พ.ศ. ${summaryYear}`}
+          {reportType === 'cumulative_range' && `รายงานสรุปคะแนนรวมสะสม ตั้งแต่เดือน ${rangeStartLabel} จนถึงเดือน ${rangeEndLabel}`}
         </div>
         <div className="text-[11px] text-slate-500 mt-0.5">
           ปีการศึกษา {settings.academic_year} · ออกรายงานเมื่อวันที่ {new Date().toLocaleDateString('th-TH')} เวลา {new Date().toTimeString().slice(0, 5)} น.
@@ -994,6 +1088,285 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
                       </td>
                       <td className="py-2.5 px-4 text-center text-[11px] text-slate-600 print:border print:border-slate-400 font-medium">
                         เฉลี่ย {(summaryTotalNet / (monthlySummaries.length || 1)).toFixed(1)} คะแนน
+                      </td>
+                    </tr>
+                  </tfoot>
+                )}
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ----------------- SUB-TAB 5: CUMULATIVE RANGE SUMMARY (ตั้งแต่เดือน - จนถึงเดือน) ----------------- */}
+      {reportType === 'cumulative_range' && (
+        <div className="space-y-6">
+          {/* Range Picker Toolbar */}
+          <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-xs space-y-3 no-print">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                {/* Start Month + Year */}
+                <div className="flex flex-wrap items-center gap-1.5 bg-emerald-50/70 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                  <CalendarDays className="w-4 h-4 text-emerald-600" />
+                  <label className="text-xs font-bold text-emerald-900">ตั้งแต่เดือน:</label>
+                  <select
+                    value={rangeStartMonth}
+                    onChange={(e) => setRangeStartMonth(e.target.value)}
+                    className="text-xs px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  >
+                    {THAI_MONTHS.map((m) => (
+                      <option key={m.value} value={m.value}>
+                        {m.label}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    value={rangeStartYear}
+                    onChange={(e) => {
+                      if (e.target.value === '__manage__') {
+                        setAcademicYearModalOpen(true);
+                      } else {
+                        setRangeStartYear(e.target.value);
+                      }
+                    }}
+                    className="text-xs px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  >
+                    {academicYears.map((yr) => (
+                      <option key={yr} value={yr}>
+                        พ.ศ. {yr}
+                      </option>
+                    ))}
+                    <option value="__manage__">⚙️ + จัดการปี...</option>
+                  </select>
+                </div>
+
+                <span className="text-xs font-bold text-slate-500">จนถึง</span>
+
+                {/* End Month + Year */}
+                <div className="flex flex-wrap items-center gap-1.5 bg-sky-50/70 border border-sky-200 px-3 py-1.5 rounded-xl">
+                  <CalendarDays className="w-4 h-4 text-sky-600" />
+                  <label className="text-xs font-bold text-sky-900">จนถึงเดือน:</label>
+                  <select
+                    value={rangeEndMonth}
+                    onChange={(e) => setRangeEndMonth(e.target.value)}
+                    className="text-xs px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  >
+                    {THAI_MONTHS.map((m) => (
+                      <option key={m.value} value={m.value}>
+                        {m.label}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    value={rangeEndYear}
+                    onChange={(e) => {
+                      if (e.target.value === '__manage__') {
+                        setAcademicYearModalOpen(true);
+                      } else {
+                        setRangeEndYear(e.target.value);
+                      }
+                    }}
+                    className="text-xs px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  >
+                    {academicYears.map((yr) => (
+                      <option key={yr} value={yr}>
+                        พ.ศ. {yr}
+                      </option>
+                    ))}
+                    <option value="__manage__">⚙️ + จัดการปี...</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Sort selector */}
+              <div className="flex items-center gap-1.5">
+                <Filter className="w-3.5 h-3.5 text-slate-500" />
+                <label className="text-xs font-semibold text-slate-600">เรียงตาม:</label>
+                <select
+                  value={rangeSortBy}
+                  onChange={(e) => setRangeSortBy(e.target.value === 'student_no' ? 'student_no' : 'rank')}
+                  className="text-xs px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                >
+                  <option value="rank">อันดับคะแนนรวม (มาก → น้อย)</option>
+                  <option value="student_no">เลขที่นักเรียน (1 → N)</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Quick Presets & Selected Period Summary */}
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="font-semibold text-slate-500 mr-1">ช่วงเวลาด่วน:</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const yr = settings.academic_year || defaultRangeYear;
+                    setRangeStartMonth('05');
+                    setRangeStartYear(yr);
+                    setRangeEndMonth('10');
+                    setRangeEndYear(yr);
+                  }}
+                  className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 text-slate-700 font-semibold transition-colors cursor-pointer"
+                >
+                  เทอม 1 (พ.ค. - ต.ค.)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const yrNum = parseInt(settings.academic_year || defaultRangeYear, 10) || 2569;
+                    setRangeStartMonth('11');
+                    setRangeStartYear(yrNum.toString());
+                    setRangeEndMonth('03');
+                    setRangeEndYear((yrNum + 1).toString());
+                  }}
+                  className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 text-slate-700 font-semibold transition-colors cursor-pointer"
+                >
+                  เทอม 2 (พ.ย. - มี.ค.)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const yr = settings.academic_year || defaultRangeYear;
+                    setRangeStartMonth('01');
+                    setRangeStartYear(yr);
+                    setRangeEndMonth('12');
+                    setRangeEndYear(yr);
+                  }}
+                  className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 text-slate-700 font-semibold transition-colors cursor-pointer"
+                >
+                  ทั้งปี (ม.ค. - ธ.ค.)
+                </button>
+              </div>
+
+              <div className="text-xs font-semibold text-emerald-800">
+                {isRangeReversed ? (
+                  <span className="text-amber-700">
+                    หมายเหตุ: ระบบคำนวณช่วง {rangeEndLabel} ถึง {rangeStartLabel} ({rangeFilteredRecords.length} รายการ)
+                  </span>
+                ) : (
+                  <span>
+                    ช่วงเวลา: {rangeStartLabel} – {rangeEndLabel} (พบ {rangeFilteredRecords.length} รายการ)
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Summary Strip */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-xs">
+              <div className="text-xs text-slate-500">ช่วงเดือนที่สรุป</div>
+              <div className="text-sm sm:text-base font-bold text-slate-900 mt-1">
+                {isRangeReversed ? `${rangeEndLabel} – ${rangeStartLabel}` : `${rangeStartLabel} – ${rangeEndLabel}`}
+              </div>
+              <div className="text-[11px] text-slate-500 mt-0.5">{rangeFilteredRecords.length} รายการบันทึก</div>
+            </div>
+            <div className="bg-emerald-50/70 rounded-xl p-4 border border-emerald-200 shadow-xs">
+              <div className="text-xs text-emerald-700 font-medium">รวมคะแนนความดี (+)</div>
+              <div className="text-2xl font-bold text-emerald-700 mt-1">+{rangeTotalMerit}</div>
+            </div>
+            <div className="bg-rose-50/70 rounded-xl p-4 border border-rose-200 shadow-xs">
+              <div className="text-xs text-rose-700 font-medium">รวมหักคะแนน (-)</div>
+              <div className="text-2xl font-bold text-rose-700 mt-1">-{rangeTotalDemerit}</div>
+            </div>
+            <div className="bg-white rounded-xl p-4 border border-emerald-200 shadow-xs">
+              <div className="text-xs text-slate-600 font-medium">คะแนนรวมสุทธิทั้งห้อง</div>
+              <div className={`text-2xl font-bold mt-1 ${rangeTotalNet >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+                {rangeTotalNet >= 0 ? `+${rangeTotalNet}` : rangeTotalNet}
+              </div>
+            </div>
+          </div>
+
+          {/* Cumulative Score Table (A4 Print & Word Export Optimized) */}
+          <div className="bg-white rounded-2xl border border-slate-100 shadow-xs overflow-hidden print:border-none print:shadow-none print:rounded-none">
+            <div className="overflow-x-auto print:overflow-visible">
+              <table className="w-full min-w-[820px] print:min-w-0 print:w-full print:table-fixed text-left text-xs sm:text-sm border-collapse">
+                <thead className="bg-slate-50 text-slate-600 border-b border-slate-200 font-semibold print:bg-slate-100 print:text-black">
+                  <tr>
+                    <th className="py-3 px-4 text-center w-20 whitespace-nowrap print:w-[9%] print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10pt]">อันดับ</th>
+                    <th className="py-3 px-3 text-center w-16 whitespace-nowrap print:w-[7%] print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10pt]">เลขที่</th>
+                    <th className="py-3 px-4 min-w-[200px] whitespace-nowrap print:w-[25%] print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10pt]">ชื่อ - นามสกุล</th>
+                    <th className="py-3 px-3 text-center w-16 whitespace-nowrap print:w-[8%] print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10pt]">ชั้น</th>
+                    <th className="py-3 px-3 text-center whitespace-nowrap print:w-[9%] print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10pt]">จำนวนครั้ง</th>
+                    <th className="py-3 px-3 text-right text-emerald-700 whitespace-nowrap print:w-[13%] print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10pt] print:text-emerald-800">ความดีรวม (+)</th>
+                    <th className="py-3 px-3 text-right text-rose-700 whitespace-nowrap print:w-[13%] print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10pt] print:text-rose-800">หักรวม (-)</th>
+                    <th className="py-3 px-4 text-right font-bold text-slate-900 whitespace-nowrap print:w-[16%] print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10pt]">คะแนนรวมสุทธิ</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 print:divide-none">
+                  {rangeSummaries.length === 0 ? (
+                    <tr>
+                      <td colSpan={8} className="py-8 text-center text-slate-400 print:border print:border-slate-400 print:py-6">
+                        ยังไม่มีรายชื่อนักเรียนในระบบ
+                      </td>
+                    </tr>
+                  ) : (
+                    rangeSummaries.map((item) => {
+                      const gs = getGenderStyles(getStudentGender(item.student.student_name));
+                      return (
+                        <tr key={item.student.id} className="hover:bg-slate-50 transition-colors">
+                          <td className="py-3 px-4 text-center font-bold print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-black">
+                            <span className="print:hidden">
+                              {item.rank === 1 ? '🥇 1' : item.rank === 2 ? '🥈 2' : item.rank === 3 ? '🥉 3' : item.rank}
+                            </span>
+                            <span className="hidden print:inline font-bold">
+                              อันดับ {item.rank}
+                            </span>
+                          </td>
+                          <td className="py-3 px-3 text-center print:py-1.5 print:px-2 print:border print:border-slate-400">
+                            <span className={`inline-flex items-center justify-center w-6 h-6 rounded-md font-mono font-bold text-xs ${gs.noBadgeClass} print:bg-transparent print:border-none print:text-black`}>
+                              {item.student.student_no}
+                            </span>
+                          </td>
+                          <td className="py-3 px-4 print:py-1.5 print:px-2 print:border print:border-slate-400">
+                            <div className="flex items-center gap-1.5">
+                              <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border shrink-0 ${gs.badgeClass} print:bg-transparent print:border-none print:text-black print:p-0`}>
+                                [{gs.label}]
+                              </span>
+                              <span className={`font-semibold ${gs.textClass} print:text-black print:font-semibold`}>
+                                {item.student.student_name}
+                              </span>
+                            </div>
+                          </td>
+                          <td className="py-3 px-3 text-center text-slate-500 print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-black font-medium">
+                            {item.student.student_class}
+                          </td>
+                          <td className="py-3 px-3 text-center text-slate-600 tabular-nums print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-black font-medium">
+                            {item.total_records}
+                          </td>
+                          <td className="py-3 px-3 text-right font-bold text-emerald-600 tabular-nums print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-emerald-800">
+                            +{item.merit_score}
+                          </td>
+                          <td className="py-3 px-3 text-right font-bold text-rose-600 tabular-nums print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-rose-800">
+                            {item.demerit_score > 0 ? `-${item.demerit_score}` : '0'}
+                          </td>
+                          <td className="py-3 px-4 text-right font-bold text-base tabular-nums print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10.5pt]">
+                            <span className={item.net_score >= 0 ? 'text-emerald-700 print:text-emerald-800' : 'text-rose-700 print:text-rose-800'}>
+                              {item.net_score >= 0 ? `+${item.net_score}` : item.net_score}
+                            </span>
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
+                </tbody>
+                {rangeSummaries.length > 0 && (
+                  <tfoot className="border-t-2 border-slate-300 font-semibold bg-slate-50/70 print:bg-slate-100 text-xs print:text-[10pt]">
+                    <tr>
+                      <td colSpan={4} className="py-2.5 px-3 text-right print:border print:border-slate-400 font-bold">
+                        รวมคะแนนสะสมทั้งห้อง ({rangeSummaries.length} คน):
+                      </td>
+                      <td className="py-2.5 px-3 text-center font-bold text-slate-700 tabular-nums print:border print:border-slate-400">
+                        {rangeFilteredRecords.length}
+                      </td>
+                      <td className="py-2.5 px-3 text-right font-bold text-emerald-700 tabular-nums print:border print:border-slate-400 print:text-emerald-800">
+                        +{rangeTotalMerit}
+                      </td>
+                      <td className="py-2.5 px-3 text-right font-bold text-rose-700 tabular-nums print:border print:border-slate-400 print:text-rose-800">
+                        -{rangeTotalDemerit}
+                      </td>
+                      <td className="py-2.5 px-4 text-right font-bold text-slate-900 tabular-nums print:border print:border-slate-400">
+                        {rangeTotalNet >= 0 ? `+${rangeTotalNet}` : rangeTotalNet}
                       </td>
                     </tr>
                   </tfoot>
