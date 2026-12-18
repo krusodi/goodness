@@ -402,51 +402,51 @@ export const AttendanceView: React.FC = () => {
   return (
     <div className="space-y-6 pb-12">
       {/* Page Title & Main Sub-tab Bar */}
-      <div className="bg-white rounded-2xl p-5 sm:p-6 border border-emerald-100 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-white via-[#FFFCF4] to-[#E8F6FE] rounded-[20px] p-5 sm:p-6 border-2 border-[#A7D8F5]/70 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-md ring-4 ring-emerald-50">
+          <div className="w-12 h-12 rounded-[16px] bg-[#A7D8F5]/50 border-2 border-[#A7D8F5] text-[#0c4a6e] flex items-center justify-center shadow-xs">
             <UserCheck className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-semibold text-[#334155] tracking-tight">
               ระบบเช็คชื่อนักเรียน
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500">
+            <p className="text-xs sm:text-sm text-sky-800">
               {settings.school_name}
             </p>
           </div>
         </div>
 
         {/* Tab switchers */}
-        <div className="no-print flex flex-wrap items-center bg-slate-100 p-1 rounded-xl self-start md:self-auto gap-1">
+        <div className="no-print flex flex-wrap items-center bg-[#FFFCF4] p-1.5 rounded-[16px] border border-[#A7D8F5]/70 self-start md:self-auto gap-1">
           <button
             onClick={() => setActiveSubTab('marking')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-[14px] text-sm font-medium transition-all cursor-pointer ${
               activeSubTab === 'marking'
-                ? 'bg-white text-emerald-800 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#65C7F7] text-[#0c4a6e] font-semibold shadow-2xs border border-[#38BDF8]'
+                : 'text-[#334155] hover:bg-[#E8F6FE]'
             }`}
           >
-            <Calendar className="w-4 h-4 text-emerald-600" />
+            <Calendar className="w-4 h-4 text-sky-700" />
             <span>เช็คชื่อ</span>
           </button>
           <button
             onClick={() => setActiveSubTab('reports')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-[14px] text-sm font-medium transition-all cursor-pointer ${
               activeSubTab === 'reports'
-                ? 'bg-white text-emerald-800 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#65C7F7] text-[#0c4a6e] font-semibold shadow-2xs border border-[#38BDF8]'
+                : 'text-[#334155] hover:bg-[#E8F6FE]'
             }`}
           >
-            <BarChart3 className="w-4 h-4 text-teal-600" />
+            <BarChart3 className="w-4 h-4 text-sky-700" />
             <span>รายงาน</span>
           </button>
           <button
             onClick={() => setActiveSubTab('schedule')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-[14px] text-sm font-medium transition-all cursor-pointer ${
               activeSubTab === 'schedule'
-                ? 'bg-white text-emerald-800 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#65C7F7] text-[#0c4a6e] font-semibold shadow-2xs border border-[#38BDF8]'
+                : 'text-[#334155] hover:bg-[#E8F6FE]'
             }`}
           >
             <CalendarDays className="w-4 h-4 text-amber-600" />
@@ -461,19 +461,19 @@ export const AttendanceView: React.FC = () => {
       {activeSubTab === 'marking' && (
         <div className="space-y-6">
           {/* Filter & Date Control Box */}
-          <div className="no-print bg-white rounded-2xl p-4 sm:p-5 border border-emerald-100 shadow-xs space-y-4">
+          <div className="no-print bg-white rounded-[20px] p-4 sm:p-5 border-2 border-[#A7D8F5]/60 shadow-xs space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-center">
               
               {/* Class Selector */}
               <div className="md:col-span-3">
-                <label className="block text-xs font-semibold text-slate-600 mb-1">
-                  เลือกชั้นเรียน
+                <label className="block text-xs font-medium text-[#334155] mb-1">
+                  เลือกห้องเรียนของเรา
                 </label>
                 <div className="relative">
                   <select
                     value={selectedClass}
                     onChange={(e) => setSelectedClass(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all cursor-pointer"
+                    className="w-full bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] px-3 py-2 text-sm font-medium text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7] focus:bg-white transition-all cursor-pointer"
                   >
                     <option value="all">ทุกห้องเรียน ({students.length} คน)</option>
                     {classList.map((c) => (
@@ -487,13 +487,13 @@ export const AttendanceView: React.FC = () => {
 
               {/* Date Navigation & Picker */}
               <div className="md:col-span-6">
-                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                <label className="block text-xs font-medium text-[#334155] mb-1">
                   เลือกวันที่เช็คชื่อ
                 </label>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => shiftDate(-1)}
-                    className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors border border-slate-200 shrink-0"
+                    className="p-2 rounded-[14px] bg-[#E8F6FE] hover:bg-[#A7D8F5]/60 text-[#0c4a6e] transition-colors border border-[#A7D8F5] shrink-0 cursor-pointer"
                     title="วันก่อนหน้า"
                   >
                     <ChevronLeft className="w-4 h-4" />
@@ -504,16 +504,16 @@ export const AttendanceView: React.FC = () => {
                       type="date"
                       value={selectedDate}
                       onChange={(e) => setSelectedDate(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all"
+                      className="w-full bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] px-3 py-2 text-xs sm:text-sm font-medium text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7] focus:bg-white transition-all"
                     />
                   </div>
 
                   <button
                     onClick={() => setSelectedDate(todayStr)}
-                    className={`px-3 py-2 rounded-xl text-xs font-bold transition-all border shrink-0 ${
+                    className={`px-3.5 py-2 rounded-[14px] text-xs font-medium transition-all border shrink-0 cursor-pointer ${
                       selectedDate === todayStr
-                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200'
+                        ? 'bg-[#65C7F7] text-[#0c4a6e] font-semibold border-[#38BDF8] shadow-xs'
+                        : 'bg-[#FFF9E2] hover:bg-[#FFE69A]/70 text-amber-950 border-[#FFE69A]'
                     }`}
                   >
                     วันนี้
@@ -521,7 +521,7 @@ export const AttendanceView: React.FC = () => {
 
                   <button
                     onClick={() => shiftDate(1)}
-                    className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors border border-slate-200 shrink-0"
+                    className="p-2 rounded-[14px] bg-[#E8F6FE] hover:bg-[#A7D8F5]/60 text-[#0c4a6e] transition-colors border border-[#A7D8F5] shrink-0 cursor-pointer"
                     title="วันถัดไป"
                   >
                     <ChevronRight className="w-4 h-4" />
@@ -531,22 +531,22 @@ export const AttendanceView: React.FC = () => {
 
               {/* Search filter */}
               <div className="md:col-span-3">
-                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                <label className="block text-xs font-medium text-[#334155] mb-1">
                   ค้นหาตามชื่อ/เลขที่
                 </label>
                 <div className="relative">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                  <Search className="w-4 h-4 text-sky-600 absolute left-3 top-2.5" />
                   <input
                     type="text"
                     placeholder="พิมพ์ชื่อ หรือ เลขที่..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all"
+                    className="w-full bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] pl-9 pr-3 py-2 text-sm text-[#334155] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#65C7F7] focus:bg-white transition-all"
                   />
                   {searchTerm && (
                     <button
                       onClick={() => setSearchTerm('')}
-                      className="absolute right-3 top-2.5 text-xs text-slate-400 hover:text-slate-600"
+                      className="absolute right-3 top-2.5 text-xs text-slate-500 hover:text-[#334155]"
                     >
                       ล้าง
                     </button>
@@ -556,19 +556,19 @@ export const AttendanceView: React.FC = () => {
             </div>
 
             {/* Formatted Date Banner */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs sm:text-sm text-emerald-950 font-medium">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2.5 border-t border-[#A7D8F5]/40 text-xs sm:text-sm text-[#334155] font-medium">
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-emerald-600" />
-                <span className="font-bold text-emerald-900">{formatThaiDate(selectedDate)}</span>
+                <Calendar className="w-4 h-4 text-sky-600" />
+                <span className="font-semibold text-[#334155]">{formatThaiDate(selectedDate)}</span>
                 {selectedDate === todayStr && (
-                  <span className="bg-emerald-100 text-emerald-800 text-[11px] px-2 py-0.5 rounded-full font-bold">
+                  <span className="bg-[#FFE69A] text-amber-950 text-[11px] px-2.5 py-0.5 rounded-[12px] font-semibold border border-amber-300">
                     วันนี้
                   </span>
                 )}
               </div>
-              <div className="text-slate-500 text-xs">
-                ห้อง: <span className="font-bold text-slate-700">{selectedClass === 'all' ? 'ทุกห้อง' : selectedClass}</span> | 
-                แสดง: <span className="font-bold text-emerald-700">{displayStudents.length}</span> คน
+              <div className="text-slate-600 text-xs">
+                ห้อง: <span className="font-semibold text-[#334155]">{selectedClass === 'all' ? 'ทุกห้อง' : selectedClass}</span> | 
+                แสดง: <span className="font-semibold text-sky-700">{displayStudents.length}</span> คน
               </div>
             </div>
           </div>
@@ -576,134 +576,134 @@ export const AttendanceView: React.FC = () => {
           {/* Real-time Status Counter Cards Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {/* Total & Rate */}
-            <div className="bg-white rounded-xl p-3.5 border border-slate-200 shadow-2xs">
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-500 mb-1">
+            <div className="bg-white rounded-[20px] p-3.5 border-2 border-[#A7D8F5]/60 shadow-2xs">
+              <div className="flex items-center justify-between text-xs font-medium text-slate-600 mb-1">
                 <span>นักเรียน</span>
-                <span className="text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-600">ทั้งหมด</span>
+                <span className="text-[10px] bg-[#E8F6FE] px-2 py-0.5 rounded-[10px] text-[#0c4a6e] font-semibold">ทั้งหมด</span>
               </div>
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-black text-slate-900">{dayStats.total}</span>
+                <span className="text-2xl font-bold text-[#334155]">{dayStats.total}</span>
                 <span className="text-xs text-slate-500 font-medium">คน</span>
               </div>
-              <div className="text-[11px] text-emerald-700 font-semibold mt-1">
+              <div className="text-[11px] text-sky-700 font-medium mt-1">
                 มาเรียน {dayStats.rate}%
               </div>
             </div>
 
             {/* Present (มา) */}
-            <div className="bg-emerald-50/70 rounded-xl p-3.5 border border-emerald-200 shadow-2xs">
-              <div className="flex items-center justify-between text-xs font-bold text-emerald-800 mb-1">
+            <div className="bg-[#E9F9F0] rounded-[20px] p-3.5 border-2 border-[#B8E8CE] shadow-2xs">
+              <div className="flex items-center justify-between text-xs font-semibold text-emerald-950 mb-1">
                 <span className="flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                   <span>มาเรียน</span>
                 </span>
-                <span className="text-[10px] bg-emerald-200 text-emerald-900 px-1.5 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] bg-white/80 text-emerald-900 px-2 py-0.5 rounded-[10px] font-semibold">
                   {dayStats.total > 0 ? Math.round((dayStats.present / dayStats.total) * 100) : 0}%
                 </span>
               </div>
               <div className="flex items-baseline gap-1.5">
-                <span className="text-2xl font-black text-emerald-700">{dayStats.present}</span>
-                <span className="text-xs text-emerald-700 font-medium">คน</span>
+                <span className="text-2xl font-bold text-emerald-900">{dayStats.present}</span>
+                <span className="text-xs text-emerald-800 font-medium">คน</span>
               </div>
-              <div className="text-[10px] text-emerald-600 font-medium mt-1">
+              <div className="text-[10px] text-emerald-800 font-medium mt-1">
                 ตรงเวลา
               </div>
             </div>
 
             {/* Late (สาย) */}
-            <div className="bg-amber-50/70 rounded-xl p-3.5 border border-amber-200 shadow-2xs">
-              <div className="flex items-center justify-between text-xs font-bold text-amber-800 mb-1">
+            <div className="bg-[#FFF9E2] rounded-[20px] p-3.5 border-2 border-[#FFE69A] shadow-2xs">
+              <div className="flex items-center justify-between text-xs font-semibold text-amber-950 mb-1">
                 <span className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-amber-600" />
+                  <Clock className="w-3.5 h-3.5 text-amber-700" />
                   <span>มาสาย</span>
                 </span>
-                <span className="text-[10px] bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] bg-white/80 text-amber-950 px-2 py-0.5 rounded-[10px] font-semibold">
                   {dayStats.total > 0 ? Math.round((dayStats.late / dayStats.total) * 100) : 0}%
                 </span>
               </div>
               <div className="flex items-baseline gap-1.5">
-                <span className="text-2xl font-black text-amber-700">{dayStats.late}</span>
-                <span className="text-xs text-amber-700 font-medium">คน</span>
+                <span className="text-2xl font-bold text-amber-900">{dayStats.late}</span>
+                <span className="text-xs text-amber-800 font-medium">คน</span>
               </div>
-              <div className="text-[10px] text-amber-600 font-medium mt-1">
+              <div className="text-[10px] text-amber-800 font-medium mt-1">
                 นับเป็นมาเรียน
               </div>
             </div>
 
             {/* Personal Leave (ลากิจ) */}
-            <div className="bg-sky-50/70 rounded-xl p-3.5 border border-sky-200 shadow-2xs">
-              <div className="flex items-center justify-between text-xs font-bold text-sky-800 mb-1">
+            <div className="bg-[#E8F6FE] rounded-[20px] p-3.5 border-2 border-[#A7D8F5] shadow-2xs">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#0c4a6e] mb-1">
                 <span className="flex items-center gap-1">
-                  <AlertCircle className="w-3.5 h-3.5 text-sky-600" />
+                  <AlertCircle className="w-3.5 h-3.5 text-sky-700" />
                   <span>ลากิจ</span>
                 </span>
-                <span className="text-[10px] bg-sky-200 text-sky-900 px-1.5 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] bg-white/80 text-[#0c4a6e] px-2 py-0.5 rounded-[10px] font-semibold">
                   {dayStats.total > 0 ? Math.round((dayStats.personal_leave / dayStats.total) * 100) : 0}%
                 </span>
               </div>
               <div className="flex items-baseline gap-1.5">
-                <span className="text-2xl font-black text-sky-700">{dayStats.personal_leave}</span>
-                <span className="text-xs text-sky-700 font-medium">คน</span>
+                <span className="text-2xl font-bold text-[#0c4a6e]">{dayStats.personal_leave}</span>
+                <span className="text-xs text-sky-800 font-medium">คน</span>
               </div>
-              <div className="text-[10px] text-sky-600 font-medium mt-1">
+              <div className="text-[10px] text-sky-800 font-medium mt-1">
                 มีใบลา/แจ้งครู
               </div>
             </div>
 
             {/* Sick (ป่วย) */}
-            <div className="bg-purple-50/70 rounded-xl p-3.5 border border-purple-200 shadow-2xs">
-              <div className="flex items-center justify-between text-xs font-bold text-purple-800 mb-1">
+            <div className="bg-[#F4EEFF] rounded-[20px] p-3.5 border-2 border-[#D8C9FF] shadow-2xs">
+              <div className="flex items-center justify-between text-xs font-semibold text-purple-950 mb-1">
                 <span className="flex items-center gap-1">
-                  <AlertCircle className="w-3.5 h-3.5 text-purple-600" />
+                  <AlertCircle className="w-3.5 h-3.5 text-purple-700" />
                   <span>ลาป่วย</span>
                 </span>
-                <span className="text-[10px] bg-purple-200 text-purple-900 px-1.5 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] bg-white/80 text-purple-950 px-2 py-0.5 rounded-[10px] font-semibold">
                   {dayStats.total > 0 ? Math.round((dayStats.sick / dayStats.total) * 100) : 0}%
                 </span>
               </div>
               <div className="flex items-baseline gap-1.5">
-                <span className="text-2xl font-black text-purple-700">{dayStats.sick}</span>
-                <span className="text-xs text-purple-700 font-medium">คน</span>
+                <span className="text-2xl font-bold text-purple-900">{dayStats.sick}</span>
+                <span className="text-xs text-purple-800 font-medium">คน</span>
               </div>
-              <div className="text-[10px] text-purple-600 font-medium mt-1">
+              <div className="text-[10px] text-purple-800 font-medium mt-1">
                 มีอาการป่วย
               </div>
             </div>
 
             {/* Absent (ขาด) */}
-            <div className="bg-rose-50/70 rounded-xl p-3.5 border border-rose-200 shadow-2xs">
-              <div className="flex items-center justify-between text-xs font-bold text-rose-800 mb-1">
+            <div className="bg-[#FFE8EF] rounded-[20px] p-3.5 border-2 border-[#FFBFD3] shadow-2xs">
+              <div className="flex items-center justify-between text-xs font-semibold text-rose-950 mb-1">
                 <span className="flex items-center gap-1">
-                  <XCircle className="w-3.5 h-3.5 text-rose-600" />
+                  <XCircle className="w-3.5 h-3.5 text-rose-700" />
                   <span>ขาดเรียน</span>
                 </span>
-                <span className="text-[10px] bg-rose-200 text-rose-900 px-1.5 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] bg-white/80 text-rose-950 px-2 py-0.5 rounded-[10px] font-semibold">
                   {dayStats.total > 0 ? Math.round((dayStats.absent / dayStats.total) * 100) : 0}%
                 </span>
               </div>
               <div className="flex items-baseline gap-1.5">
-                <span className="text-2xl font-black text-rose-700">{dayStats.absent}</span>
-                <span className="text-xs text-rose-700 font-medium">คน</span>
+                <span className="text-2xl font-bold text-rose-900">{dayStats.absent}</span>
+                <span className="text-xs text-rose-800 font-medium">คน</span>
               </div>
-              <div className="text-[10px] text-rose-600 font-medium mt-1">
+              <div className="text-[10px] text-rose-800 font-medium mt-1">
                 {dayStats.unchecked > 0 ? `(ยังไม่ระบุ ${dayStats.unchecked} คน)` : 'เช็คครบแล้ว'}
               </div>
             </div>
           </div>
 
           {/* Quick Action Buttons Strip */}
-          <div className="no-print bg-white rounded-xl p-3 sm:p-4 border border-emerald-100 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-700 hidden sm:inline">ปุ่มด่วน:</span>
+          <div className="no-print bg-white rounded-[20px] p-3.5 sm:p-4 border-2 border-[#A7D8F5]/60 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold text-[#334155] hidden sm:inline">ปุ่มด่วน:</span>
               
               {/* Mark All Present */}
               <button
                 type="button"
                 onClick={handleMarkAllPresent}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 rounded-xl shadow-xs transition-all cursor-pointer"
+                className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-medium text-emerald-950 bg-[#B8E8CE] hover:bg-[#9ee0bd] border border-emerald-300 rounded-[14px] shadow-2xs transition-all cursor-pointer hover:-translate-y-0.5"
                 title="กำหนดให้นักเรียนทุกคนในห้องที่เลือกมีสถานะ 'มาเรียน'"
               >
-                <CheckCircle2 className="w-4 h-4" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-800" />
                 <span>มาทั้งหมด</span>
               </button>
 
@@ -711,10 +711,10 @@ export const AttendanceView: React.FC = () => {
               <button
                 type="button"
                 onClick={handleResetToday}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 active:scale-95 rounded-xl border border-amber-200 transition-all cursor-pointer"
+                className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-amber-950 bg-[#FFF9E2] hover:bg-[#FFE69A]/70 rounded-[14px] border border-[#FFE69A] transition-all cursor-pointer"
                 title="รีเซ็ตการเช็คชื่อของวันนี้เพื่อเริ่มใหม่"
               >
-                <RotateCcw className="w-4 h-4 text-amber-600" />
+                <RotateCcw className="w-4 h-4 text-amber-700" />
                 <span>รีเซ็ตวันนี้</span>
               </button>
 
@@ -722,40 +722,39 @@ export const AttendanceView: React.FC = () => {
               <button
                 type="button"
                 onClick={handleDeleteToday}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 active:scale-95 rounded-xl border border-rose-200 transition-all cursor-pointer"
+                className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-rose-950 bg-[#FFE8EF] hover:bg-[#FFBFD3] rounded-[14px] border border-[#FFBFD3] transition-all cursor-pointer"
                 title="ลบข้อมูลการเช็คชื่อของวันนี้ทั้งหมด"
               >
-                <Trash2 className="w-4 h-4 text-rose-600" />
+                <Trash2 className="w-4 h-4 text-rose-700" />
                 <span>ลบวันนี้</span>
               </button>
             </div>
 
             <div className="flex items-center gap-2 text-xs text-slate-500">
-              <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>บันทึกและซิงค์ Cloud อัตโนมัติทันทีที่กดเลือกสถานะ</span>
+              <span>บันทึกให้อัตโนมัติทันทีที่กดเลือกสถานะ</span>
             </div>
           </div>
 
           {/* Student Roster Card Grid / Table */}
           {displayStudents.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center border border-dashed border-slate-300">
-              <HelpCircle className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-              <h3 className="text-base font-bold text-slate-700 mb-1">
-                {searchTerm ? 'ไม่พบนักเรียนตามคำค้นหา' : 'ยังไม่มีข้อมูลนักเรียนในระบบหรือห้องที่เลือก'}
+            <div className="bg-white rounded-[20px] p-12 text-center border-2 border-dashed border-[#A7D8F5]">
+              <HelpCircle className="w-12 h-12 text-sky-400 mx-auto mb-3" />
+              <h3 className="text-base font-semibold text-[#334155] mb-1">
+                {searchTerm ? 'ไม่พบนักเรียนตามคำค้นหาจ้า' : 'ยังไม่มีข้อมูลนักเรียนในห้องที่เลือก'}
               </h3>
               <p className="text-xs text-slate-500 max-w-md mx-auto mb-4">
-                กรุณาเพิ่มรายชื่อนักเรียนในเมนู "จัดการรายชื่อ" หรือเปลี่ยนเงื่อนไขห้องเรียน
+                สามารถเพิ่มรายชื่อนักเรียนได้ที่เมนู &ldquo;เพิ่มชื่อ&rdquo; หรือเลือกดูทุกห้องเรียนได้เลยนะ
               </p>
               <button
                 onClick={() => setActiveTab('students')}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#0c4a6e] bg-[#65C7F7] hover:bg-[#4cb9f2] border border-[#38BDF8] rounded-[14px] shadow-xs transition-colors cursor-pointer"
               >
-                ไปที่จัดการรายชื่อ
+                ไปที่เมนูเพิ่มชื่อ
               </button>
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-emerald-100 shadow-xs overflow-hidden">
-              <div className="divide-y divide-slate-100">
+            <div className="bg-white rounded-[20px] border-2 border-[#A7D8F5]/60 shadow-xs overflow-hidden">
+              <div className="divide-y divide-[#A7D8F5]/30">
                 {displayStudents.map((st) => {
                   const currentRecord = dayRecordsMap.get(st.id);
                   const currentStatus = currentRecord?.status;
@@ -767,44 +766,52 @@ export const AttendanceView: React.FC = () => {
                       key={st.id}
                       className={`p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 transition-colors ${
                         currentStatus === 'present'
-                          ? 'bg-emerald-50/20'
+                          ? 'bg-[#E9F9F0]/45'
                           : currentStatus === 'absent'
-                          ? 'bg-rose-50/30'
+                          ? 'bg-[#FFE8EF]/45'
                           : currentStatus === 'sick'
-                          ? 'bg-purple-50/30'
+                          ? 'bg-[#F4EEFF]/45'
                           : currentStatus === 'personal_leave'
-                          ? 'bg-sky-50/30'
+                          ? 'bg-[#E8F6FE]/45'
                           : currentStatus === 'late'
-                          ? 'bg-amber-50/30'
-                          : 'hover:bg-slate-50/60'
+                          ? 'bg-[#FFF9E2]/55'
+                          : 'hover:bg-[#FFFCF4]'
                       }`}
                     >
                       {/* Student Info */}
                       <div className="flex items-center gap-3 min-w-0 md:w-1/3">
-                        <span className="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 border border-slate-200">
+                        <span
+                          className={`w-9 h-9 rounded-[12px] font-semibold text-xs flex items-center justify-center shrink-0 border ${
+                            isMale
+                              ? 'bg-[#A7D8F5]/50 text-[#1e4976] border-[#A7D8F5]'
+                              : isFemale
+                              ? 'bg-[#FFBFD3]/50 text-[#9d2b53] border-[#FFBFD3]'
+                              : 'bg-[#FFFCF4] text-[#334155] border-[#A7D8F5]/60'
+                          }`}
+                        >
                           {st.student_no}
                         </span>
 
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
                             <span
-                              className={`font-bold text-sm tracking-tight ${
+                              className={`font-semibold text-sm tracking-tight ${
                                 isMale
-                                  ? 'text-blue-900'
+                                  ? 'text-[#1e4976]'
                                   : isFemale
-                                  ? 'text-rose-900'
-                                  : 'text-slate-900'
+                                  ? 'text-[#9d2b53]'
+                                  : 'text-[#334155]'
                               }`}
                             >
                               {st.student_name}
                             </span>
                             {isMale && (
-                              <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-blue-50 text-blue-700 border border-blue-200 font-semibold">
+                              <span className="text-[10px] px-2 py-0.5 rounded-[10px] bg-[#A7D8F5]/50 text-[#1e4976] border border-[#A7D8F5] font-semibold">
                                 ชาย
                               </span>
                             )}
                             {isFemale && (
-                              <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-pink-50 text-pink-700 border border-pink-200 font-semibold">
+                              <span className="text-[10px] px-2 py-0.5 rounded-[10px] bg-[#FFBFD3]/50 text-[#9d2b53] border border-[#FFBFD3] font-semibold">
                                 หญิง
                               </span>
                             )}
@@ -812,7 +819,7 @@ export const AttendanceView: React.FC = () => {
                           <div className="text-[11px] text-slate-500 font-medium">
                             ชั้น {st.student_class}
                             {currentRecord?.note && (
-                              <span className="ml-2 text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200 text-[10px]">
+                              <span className="ml-2 text-amber-900 bg-[#FFF9E2] px-2 py-0.5 rounded-[10px] border border-[#FFE69A] text-[10px]">
                                 หมายเหตุ: {currentRecord.note}
                               </span>
                             )}
@@ -831,7 +838,7 @@ export const AttendanceView: React.FC = () => {
                               key={stKey}
                               type="button"
                               onClick={() => handleStatusChange(st.id, stKey)}
-                              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+                              className={`min-h-[38px] px-3 py-1.5 rounded-[12px] text-xs font-medium border transition-all cursor-pointer ${
                                 isSelected ? config.activeButtonClass : config.inactiveButtonClass
                               }`}
                             >
@@ -854,7 +861,7 @@ export const AttendanceView: React.FC = () => {
                               (e.target as HTMLInputElement).blur();
                             }
                           }}
-                          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:bg-white"
+                          className="w-full bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] px-3 py-2 text-xs text-[#334155] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#65C7F7] focus:bg-white"
                         />
                       </div>
                     </div>
@@ -872,13 +879,13 @@ export const AttendanceView: React.FC = () => {
       {activeSubTab === 'reports' && (
         <div className="space-y-6">
           {/* Sub-modes Navigation */}
-          <div className="no-print bg-white rounded-2xl p-2 border border-emerald-100 shadow-xs flex flex-wrap gap-1">
+          <div className="no-print bg-white rounded-[20px] p-2 border-2 border-[#A7D8F5]/60 shadow-xs flex flex-wrap gap-1.5">
             <button
               onClick={() => setReportSubMode('overview')}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-[14px] text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                 reportSubMode === 'overview'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  ? 'bg-[#65C7F7] text-[#0c4a6e] font-semibold shadow-2xs border border-[#38BDF8]'
+                  : 'text-[#334155] hover:bg-[#E8F6FE]'
               }`}
             >
               <BarChart3 className="w-4 h-4" />
@@ -887,10 +894,10 @@ export const AttendanceView: React.FC = () => {
 
             <button
               onClick={() => setReportSubMode('daily_monthly')}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-[14px] text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                 reportSubMode === 'daily_monthly'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  ? 'bg-[#65C7F7] text-[#0c4a6e] font-semibold shadow-2xs border border-[#38BDF8]'
+                  : 'text-[#334155] hover:bg-[#E8F6FE]'
               }`}
             >
               <CalendarDays className="w-4 h-4" />
@@ -899,10 +906,10 @@ export const AttendanceView: React.FC = () => {
 
             <button
               onClick={() => setReportSubMode('student_detail')}
-              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+              className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-[14px] text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                 reportSubMode === 'student_detail'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  ? 'bg-[#65C7F7] text-[#0c4a6e] font-semibold shadow-2xs border border-[#38BDF8]'
+                  : 'text-[#334155] hover:bg-[#E8F6FE]'
               }`}
             >
               <UserX className="w-4 h-4" />
@@ -916,17 +923,17 @@ export const AttendanceView: React.FC = () => {
           {reportSubMode === 'overview' && (
             <div className="space-y-6">
               {/* Progress bar visual breakdown */}
-              <div className="bg-white rounded-2xl p-5 border border-emerald-100 shadow-xs space-y-3">
+              <div className="bg-white rounded-[20px] p-5 border-2 border-[#A7D8F5]/60 shadow-xs space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-slate-800">
+                    <h3 className="text-sm sm:text-base font-semibold text-[#334155]">
                       สัดส่วนสถานะการมาเรียนทั้งหมด
                     </h3>
                     <p className="text-xs text-slate-500">
-                      จำนวนวันที่บันทึกเช็คชื่อ: <span className="font-bold text-emerald-700">{overallStats.totalDaysRecorded} วัน</span> ({overallStats.totalRecords} รายการบันทึก)
+                      จำนวนวันที่บันทึกเช็คชื่อ: <span className="font-semibold text-sky-700">{overallStats.totalDaysRecorded} วัน</span> ({overallStats.totalRecords} รายการบันทึก)
                     </p>
                   </div>
-                  <span className="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-full self-start sm:self-auto">
+                  <span className="text-xs font-medium text-[#334155] bg-[#FFF9E2] border border-[#FFE69A] px-3 py-1 rounded-[14px] self-start sm:self-auto">
                     รวม {overallStats.totalRecords} ครั้งบันทึก
                   </span>
                 </div>
@@ -990,10 +997,10 @@ export const AttendanceView: React.FC = () => {
               </div>
 
               {/* Leaderboard Table of Student Attendance */}
-              <div id="attendance-overall-report" className="bg-white rounded-2xl border border-emerald-100 shadow-xs overflow-hidden">
-                <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between flex-wrap gap-2">
+              <div id="attendance-overall-report" className="bg-white rounded-[20px] border-2 border-[#A7D8F5]/60 shadow-xs overflow-hidden">
+                <div className="p-4 sm:p-5 border-b border-[#A7D8F5]/40 bg-[#FFFCF4] flex items-center justify-between flex-wrap gap-2">
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                    <h3 className="text-sm sm:text-base font-semibold text-[#334155]">
                       ตารางสรุปสถิติการมาเรียนรายบุคคล
                     </h3>
                     <p className="text-xs text-slate-500">เรียงตามเปอร์เซ็นต์การมาเรียนและจำนวนวันที่ขาดน้อยที่สุด</p>
@@ -1001,19 +1008,19 @@ export const AttendanceView: React.FC = () => {
                   <div className="no-print flex items-center gap-2">
                     <button
                       onClick={() => window.print()}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg border border-slate-200 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#334155] bg-[#FFF9E2] hover:bg-[#FFE69A]/70 rounded-[14px] border border-[#FFE69A] transition-colors cursor-pointer"
                       title="พิมพ์หน้านี้ / บันทึกเป็น PDF"
                     >
-                      <Printer className="w-3.5 h-3.5 text-slate-600" />
+                      <Printer className="w-3.5 h-3.5 text-amber-700" />
                       <span>พิมพ์</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => exportElementToWord('attendance-overall-report', 'ตารางสรุปสถิติการมาเรียนรายบุคคล', { isLandscape: true })}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-blue-800 bg-blue-50 hover:bg-blue-100 rounded-lg border border-blue-200 transition-colors cursor-pointer shadow-2xs"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-purple-950 bg-[#EDE8FF] hover:bg-[#D8C9FF]/70 rounded-[14px] border border-[#D8C9FF] transition-colors cursor-pointer shadow-2xs"
                       title="ส่งออกและเปิดเอกสารด้วย Microsoft Word (.doc)"
                     >
-                      <FileText className="w-3.5 h-3.5 text-blue-600" />
+                      <FileText className="w-3.5 h-3.5 text-purple-700" />
                       <span>Word</span>
                     </button>
                   </div>
@@ -1113,24 +1120,24 @@ export const AttendanceView: React.FC = () => {
           {reportSubMode === 'daily_monthly' && (
             <div className="space-y-6">
               {/* Daily / Monthly toggle bar */}
-              <div className="no-print bg-white rounded-2xl p-4 border border-emerald-100 shadow-xs flex flex-wrap items-center justify-between gap-4">
+              <div className="no-print bg-white rounded-[20px] p-4 border-2 border-[#A7D8F5]/60 shadow-xs flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setReportDailyOrMonthly('daily')}
-                    className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                    className={`px-4 py-2 rounded-[14px] text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                       reportDailyOrMonthly === 'daily'
-                        ? 'bg-emerald-600 text-white shadow-xs'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        ? 'bg-[#65C7F7] text-[#0c4a6e] font-semibold shadow-2xs border border-[#38BDF8]'
+                        : 'bg-[#FFFCF4] text-[#334155] border border-[#A7D8F5]/50 hover:bg-[#E8F6FE]'
                     }`}
                   >
                     ดูเฉพาะวัน
                   </button>
                   <button
                     onClick={() => setReportDailyOrMonthly('monthly')}
-                    className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                    className={`px-4 py-2 rounded-[14px] text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                       reportDailyOrMonthly === 'monthly'
-                        ? 'bg-emerald-600 text-white shadow-xs'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        ? 'bg-[#65C7F7] text-[#0c4a6e] font-semibold shadow-2xs border border-[#38BDF8]'
+                        : 'bg-[#FFFCF4] text-[#334155] border border-[#A7D8F5]/50 hover:bg-[#E8F6FE]'
                     }`}
                   >
                     ดูรายเดือน
@@ -1139,21 +1146,21 @@ export const AttendanceView: React.FC = () => {
 
                 {reportDailyOrMonthly === 'daily' ? (
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold text-slate-600">เลือกวันที่:</span>
+                    <span className="text-xs font-medium text-[#334155]">เลือกวันที่:</span>
                     <input
                       type="date"
                       value={reportDate}
                       onChange={(e) => setReportDate(e.target.value)}
-                      className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] px-3 py-1.5 text-xs font-medium text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7]"
                     />
                   </div>
                 ) : (
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold text-slate-600">เลือกเดือน:</span>
+                    <span className="text-xs font-medium text-[#334155]">เลือกเดือน:</span>
                     <select
                       value={reportMonth}
                       onChange={(e) => setReportMonth(e.target.value)}
-                      className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] px-3 py-1.5 text-xs font-medium text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7]"
                     >
                       {THAI_MONTHS_FULL.map((mName, idx) => {
                         const val = String(idx + 1).padStart(2, '0');
@@ -1165,11 +1172,11 @@ export const AttendanceView: React.FC = () => {
                       })}
                     </select>
 
-                    <span className="text-xs font-semibold text-slate-600 ml-2">ปี:</span>
+                    <span className="text-xs font-medium text-[#334155] ml-2">ปี:</span>
                     <select
                       value={reportYear}
                       onChange={(e) => setReportYear(e.target.value)}
-                      className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] px-3 py-1.5 text-xs font-medium text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7]"
                     >
                       <option value="all">ทุกปี</option>
                       {(settings.academic_years || ['2570', '2569', '2568', '2567']).map((y) => (
@@ -1184,10 +1191,10 @@ export const AttendanceView: React.FC = () => {
 
               {/* View 2A: เฉพาะวัน */}
               {reportDailyOrMonthly === 'daily' && (
-                <div id="attendance-daily-report" className="bg-white rounded-2xl border border-emerald-100 shadow-xs overflow-hidden">
-                  <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div id="attendance-daily-report" className="bg-white rounded-[20px] border-2 border-[#A7D8F5]/60 shadow-xs overflow-hidden">
+                  <div className="p-4 sm:p-5 border-b border-[#A7D8F5]/40 bg-[#FFFCF4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <h3 className="text-base font-bold text-slate-900">
+                      <h3 className="text-base font-semibold text-[#334155]">
                         รายงานรายชื่อนักเรียนขาด / ลา ประจำ {formatThaiDate(reportDate)}
                       </h3>
                       <p className="text-xs text-slate-500">
@@ -1197,19 +1204,19 @@ export const AttendanceView: React.FC = () => {
                     <div className="no-print flex items-center gap-2 self-start sm:self-auto">
                       <button
                         onClick={() => window.print()}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg border border-slate-200 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#334155] bg-[#FFF9E2] hover:bg-[#FFE69A]/70 rounded-[14px] border border-[#FFE69A] cursor-pointer"
                         title="พิมพ์หน้านี้ / บันทึกเป็น PDF"
                       >
-                        <Printer className="w-3.5 h-3.5 text-slate-600" />
+                        <Printer className="w-3.5 h-3.5 text-amber-700" />
                         <span>พิมพ์</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => exportElementToWord('attendance-daily-report', `รายงานนักเรียนขาดลา_${reportDate}`, { isLandscape: false })}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-blue-800 bg-blue-50 hover:bg-blue-100 rounded-lg border border-blue-200 cursor-pointer shadow-2xs"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-purple-950 bg-[#EDE8FF] hover:bg-[#D8C9FF]/70 rounded-[14px] border border-[#D8C9FF] cursor-pointer shadow-2xs"
                         title="ส่งออกและเปิดเอกสารด้วย Microsoft Word (.doc)"
                       >
-                        <FileText className="w-3.5 h-3.5 text-blue-600" />
+                        <FileText className="w-3.5 h-3.5 text-purple-700" />
                         <span>Word</span>
                       </button>
                     </div>
@@ -1299,10 +1306,10 @@ export const AttendanceView: React.FC = () => {
 
               {/* View 2B: รายเดือน */}
               {reportDailyOrMonthly === 'monthly' && (
-                <div id="attendance-monthly-report" className="bg-white rounded-2xl border border-emerald-100 shadow-xs overflow-hidden">
-                  <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div id="attendance-monthly-report" className="bg-white rounded-[20px] border-2 border-[#A7D8F5]/60 shadow-xs overflow-hidden">
+                  <div className="p-4 sm:p-5 border-b border-[#A7D8F5]/40 bg-[#FFFCF4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <h3 className="text-base font-bold text-slate-900">
+                      <h3 className="text-base font-semibold text-[#334155]">
                         รายงานสรุปการมาเรียนประจำเดือน {THAI_MONTHS_FULL[parseInt(reportMonth, 10) - 1]} พ.ศ. {reportYear}
                       </h3>
                       <p className="text-xs text-slate-500">
@@ -1312,19 +1319,19 @@ export const AttendanceView: React.FC = () => {
                     <div className="no-print flex items-center gap-2 self-start sm:self-auto">
                       <button
                         onClick={() => window.print()}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg border border-slate-200 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#334155] bg-[#FFF9E2] hover:bg-[#FFE69A]/70 rounded-[14px] border border-[#FFE69A] cursor-pointer"
                         title="พิมพ์หน้านี้ / บันทึกเป็น PDF"
                       >
-                        <Printer className="w-3.5 h-3.5 text-slate-600" />
+                        <Printer className="w-3.5 h-3.5 text-amber-700" />
                         <span>พิมพ์</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => exportElementToWord('attendance-monthly-report', `รายงานสรุปการมาเรียนประจำเดือน_${reportMonth}_${reportYear}`, { isLandscape: true })}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-blue-800 bg-blue-50 hover:bg-blue-100 rounded-lg border border-blue-200 cursor-pointer shadow-2xs"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-purple-950 bg-[#EDE8FF] hover:bg-[#D8C9FF]/70 rounded-[14px] border border-[#D8C9FF] cursor-pointer shadow-2xs"
                         title="ส่งออกและเปิดเอกสารด้วย Microsoft Word (.doc)"
                       >
-                        <FileText className="w-3.5 h-3.5 text-blue-600" />
+                        <FileText className="w-3.5 h-3.5 text-purple-700" />
                         <span>Word</span>
                       </button>
                     </div>
@@ -1431,15 +1438,15 @@ export const AttendanceView: React.FC = () => {
           {reportSubMode === 'student_detail' && (
             <div className="space-y-6">
               {/* Student selector dropdown */}
-              <div className="no-print bg-white rounded-2xl p-4 border border-emerald-100 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="no-print bg-white rounded-[20px] p-4 border-2 border-[#A7D8F5]/60 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3 flex-1">
-                  <label className="text-xs font-bold text-slate-700 shrink-0">
+                  <label className="text-xs font-medium text-[#334155] shrink-0">
                     เลือกนักเรียน:
                   </label>
                   <select
                     value={targetStudent?.id || ''}
                     onChange={(e) => setSelectedStudentId(e.target.value)}
-                    className="w-full sm:max-w-md bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full sm:max-w-md bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] px-3 py-2 text-sm font-medium text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7]"
                   >
                     {students.map((st) => (
                       <option key={st.id} value={st.id}>
@@ -1453,19 +1460,19 @@ export const AttendanceView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl border border-slate-200 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#334155] bg-[#FFF9E2] hover:bg-[#FFE69A]/70 rounded-[14px] border border-[#FFE69A] cursor-pointer"
                     title="พิมพ์หน้านี้ / บันทึกเป็น PDF"
                   >
-                    <Printer className="w-3.5 h-3.5 text-slate-600" />
+                    <Printer className="w-3.5 h-3.5 text-amber-700" />
                     <span>พิมพ์</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => exportElementToWord('attendance-student-detail-card', `ประวัติการขาดเรียน_${targetStudent?.student_name || 'นักเรียน'}`, { isLandscape: false })}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-blue-800 bg-blue-50 hover:bg-blue-100 rounded-xl border border-blue-200 cursor-pointer shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-purple-950 bg-[#EDE8FF] hover:bg-[#D8C9FF]/70 rounded-[14px] border border-[#D8C9FF] cursor-pointer shadow-2xs"
                     title="ส่งออกและเปิดเอกสารด้วย Microsoft Word (.doc)"
                   >
-                    <FileText className="w-3.5 h-3.5 text-blue-600" />
+                    <FileText className="w-3.5 h-3.5 text-purple-700" />
                     <span>Word</span>
                   </button>
                 </div>
@@ -1474,14 +1481,14 @@ export const AttendanceView: React.FC = () => {
               {targetStudent ? (
                 <div id="attendance-student-detail-card" className="space-y-6">
                   {/* Student Summary Profile Card */}
-                  <div className="bg-white rounded-2xl p-5 border border-emerald-100 shadow-xs">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                  <div className="bg-white rounded-[20px] p-5 border-2 border-[#A7D8F5]/60 shadow-xs">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#A7D8F5]/40">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 font-bold text-sm flex items-center justify-center border border-emerald-200">
+                          <span className="w-9 h-9 rounded-[12px] bg-[#E8F6FE] text-[#0c4a6e] font-semibold text-sm flex items-center justify-center border border-[#A7D8F5]">
                             {targetStudent.student_no}
                           </span>
-                          <h3 className="text-lg font-bold text-slate-900">
+                          <h3 className="text-lg font-semibold text-[#334155]">
                             {targetStudent.student_name}
                           </h3>
                         </div>
@@ -1492,26 +1499,26 @@ export const AttendanceView: React.FC = () => {
 
                       {/* Small Quick Counts */}
                       <div className="flex items-center gap-2 flex-wrap text-xs">
-                        <span className="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
+                        <span className="px-3 py-1 rounded-[12px] bg-[#E9F9F0] text-emerald-900 border border-[#B8E8CE] font-medium">
                           มา: {studentAllHistory.filter((r) => r.status === 'present').length} วัน
                         </span>
-                        <span className="px-3 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 font-semibold">
+                        <span className="px-3 py-1 rounded-[12px] bg-[#FFF9E2] text-amber-950 border border-[#FFE69A] font-medium">
                           สาย: {studentAllHistory.filter((r) => r.status === 'late').length} วัน
                         </span>
-                        <span className="px-3 py-1 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 font-semibold">
+                        <span className="px-3 py-1 rounded-[12px] bg-[#E8F6FE] text-[#0c4a6e] border border-[#A7D8F5] font-medium">
                           ลากิจ: {studentAllHistory.filter((r) => r.status === 'personal_leave').length} วัน
                         </span>
-                        <span className="px-3 py-1 rounded-xl bg-purple-50 text-purple-800 border border-purple-200 font-semibold">
+                        <span className="px-3 py-1 rounded-[12px] bg-[#F4EEFF] text-purple-950 border border-[#D8C9FF] font-medium">
                           ป่วย: {studentAllHistory.filter((r) => r.status === 'sick').length} วัน
                         </span>
-                        <span className="px-3 py-1 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 font-bold">
+                        <span className="px-3 py-1 rounded-[12px] bg-[#FFE8EF] text-rose-950 border border-[#FFBFD3] font-semibold">
                           ขาด: {studentAllHistory.filter((r) => r.status === 'absent').length} วัน
                         </span>
                       </div>
                     </div>
 
                     <div className="pt-3 text-xs text-slate-500">
-                      อัตราการเข้าเรียน: <span className="font-bold text-emerald-700">
+                      อัตราการเข้าเรียน: <span className="font-semibold text-emerald-700">
                         {studentAllHistory.length > 0
                           ? Math.round(
                               ((studentAllHistory.filter((r) => r.status === 'present' || r.status === 'late').length) /
@@ -1524,7 +1531,7 @@ export const AttendanceView: React.FC = () => {
                   </div>
 
                   {/* Absence & Leave History Table */}
-                  <div className="bg-white rounded-2xl border border-emerald-100 shadow-xs overflow-hidden">
+                  <div className="bg-white rounded-[20px] border-2 border-[#A7D8F5]/60 shadow-xs overflow-hidden">
                     <div className="p-4 sm:p-5 border-b border-slate-100">
                       <h4 className="text-base font-bold text-slate-900">
                         ประวัติวันที่ขาดเรียน ลาป่วย ลากิจ และมาสาย

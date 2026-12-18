@@ -33,43 +33,43 @@ export const getGenderStyles = (gender: Gender) => {
     return {
       label: 'ชาย',
       icon: '',
-      textClass: 'text-sky-700 font-semibold',
-      bgLight: 'bg-sky-50',
-      borderClass: 'border-sky-200',
-      badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
-      chipInactive: 'bg-sky-50/50 text-slate-800 border-sky-200 hover:border-sky-400 hover:bg-sky-100/60 shadow-2xs',
-      chipActive: 'bg-sky-600 text-white border-sky-700 shadow-xs ring-2 ring-sky-400',
-      avatarClass: 'bg-sky-100 text-sky-700 border border-sky-200',
-      noBadgeClass: 'bg-sky-100 text-sky-800 border border-sky-200 font-bold',
-      rowClass: 'hover:bg-sky-50/40'
+      textClass: 'text-[#1e4976] font-semibold',
+      bgLight: 'bg-[#A7D8F5]/25',
+      borderClass: 'border-[#A7D8F5]',
+      badgeClass: 'bg-[#A7D8F5]/45 text-[#1e4976] border-[#65C7F7]/60',
+      chipInactive: 'bg-[#A7D8F5]/25 text-[#334155] border-[#A7D8F5] hover:border-[#65C7F7] hover:bg-[#A7D8F5]/45 shadow-2xs',
+      chipActive: 'bg-[#38AEE6] text-white border-[#0284c7] shadow-xs ring-2 ring-[#A7D8F5]',
+      avatarClass: 'bg-[#A7D8F5]/55 text-[#1e4976] border border-[#65C7F7]/60',
+      noBadgeClass: 'bg-[#A7D8F5]/60 text-[#1e4976] border border-[#65C7F7]/60 font-semibold',
+      rowClass: 'hover:bg-[#A7D8F5]/20'
     };
   }
   if (gender === 'female') {
     return {
       label: 'หญิง',
       icon: '',
-      textClass: 'text-rose-700 font-semibold',
-      bgLight: 'bg-pink-50',
-      borderClass: 'border-pink-200',
-      badgeClass: 'bg-pink-50 text-rose-700 border-pink-200',
-      chipInactive: 'bg-pink-50/50 text-slate-800 border-pink-200 hover:border-pink-400 hover:bg-pink-100/60 shadow-2xs',
-      chipActive: 'bg-rose-600 text-white border-rose-700 shadow-xs ring-2 ring-rose-400',
-      avatarClass: 'bg-pink-100 text-rose-700 border border-pink-200',
-      noBadgeClass: 'bg-pink-100 text-rose-800 border border-pink-200 font-bold',
-      rowClass: 'hover:bg-pink-50/40'
+      textClass: 'text-[#9d2b53] font-semibold',
+      bgLight: 'bg-[#FFBFD3]/25',
+      borderClass: 'border-[#FFBFD3]',
+      badgeClass: 'bg-[#FFBFD3]/45 text-[#9d2b53] border-pink-300',
+      chipInactive: 'bg-[#FFBFD3]/25 text-[#334155] border-[#FFBFD3] hover:border-pink-400 hover:bg-[#FFBFD3]/45 shadow-2xs',
+      chipActive: 'bg-rose-400 text-white border-rose-500 shadow-xs ring-2 ring-[#FFBFD3]',
+      avatarClass: 'bg-[#FFBFD3]/55 text-[#9d2b53] border border-pink-300',
+      noBadgeClass: 'bg-[#FFBFD3]/60 text-[#9d2b53] border border-pink-300 font-semibold',
+      rowClass: 'hover:bg-[#FFBFD3]/20'
     };
   }
   return {
     label: 'ทั่วไป',
     icon: '',
-    textClass: 'text-slate-800 font-semibold',
-    bgLight: 'bg-slate-50',
-    borderClass: 'border-slate-200',
-    badgeClass: 'bg-slate-50 text-slate-700 border-slate-200',
-    chipInactive: 'bg-white text-slate-800 border-slate-200 hover:bg-slate-50 shadow-2xs',
-    chipActive: 'bg-slate-700 text-white border-slate-800 shadow-xs',
-    avatarClass: 'bg-slate-100 text-slate-700 border border-slate-200',
-    noBadgeClass: 'bg-slate-100 text-slate-700 border border-slate-200',
-    rowClass: 'hover:bg-slate-50'
+    textClass: 'text-[#334155] font-semibold',
+    bgLight: 'bg-[#FFFCF4]',
+    borderClass: 'border-[#D8C9FF]',
+    badgeClass: 'bg-[#D8C9FF]/40 text-[#334155] border-[#D8C9FF]',
+    chipInactive: 'bg-white text-[#334155] border-[#A7D8F5]/70 hover:bg-[#FFFCF4] shadow-2xs',
+    chipActive: 'bg-[#65C7F7] text-[#334155] border-sky-400 shadow-xs',
+    avatarClass: 'bg-[#D8C9FF]/45 text-[#334155] border border-[#D8C9FF]',
+    noBadgeClass: 'bg-[#D8C9FF]/50 text-[#334155] border border-[#D8C9FF]',
+    rowClass: 'hover:bg-[#A7D8F5]/15'
   };
 };

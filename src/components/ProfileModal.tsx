@@ -56,25 +56,25 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-200">
       <div
-        className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden"
+        className="w-full max-w-md bg-white rounded-[20px] shadow-2xl border border-[#A7D8F5] overflow-hidden"
         role="dialog"
         aria-modal="true"
       >
         {/* Header */}
-        <div className="bg-gradient-to-r from-emerald-700 to-green-600 px-6 py-4 text-white flex items-center justify-between">
+        <div className="bg-gradient-to-r from-[#E0F4FF] to-[#EDE8FF] px-6 py-4 text-[#334155] border-b border-[#A7D8F5]/70 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center backdrop-blur-xs shrink-0">
+            <div className="w-10 h-10 rounded-[14px] bg-white border border-[#A7D8F5] flex items-center justify-center shadow-2xs shrink-0">
               {currentUser.role === 'admin' ? (
-                <ShieldCheck className="w-5 h-5 text-amber-300" />
+                <ShieldCheck className="w-5 h-5 text-amber-500" />
               ) : (
-                <UserCheck className="w-5 h-5 text-white" />
+                <UserCheck className="w-5 h-5 text-sky-500" />
               )}
             </div>
             <div className="min-w-0">
-              <h2 className="text-base font-bold truncate">ข้อมูลบัญชีผู้ใช้งาน</h2>
-              <div className="text-xs text-emerald-100 flex items-center gap-1.5 truncate">
+              <h2 className="text-base font-semibold truncate text-[#334155]">ข้อมูลบัญชีผู้ใช้งาน</h2>
+              <div className="text-xs text-slate-600 flex items-center gap-1.5 truncate">
                 <span className="font-mono">{currentUser.username}</span>
                 <span>·</span>
                 <span>{currentUser.role === 'admin' ? 'ผู้ดูแลระบบ (Admin)' : 'คุณครูผู้บันทึก (User)'}</span>
@@ -83,7 +83,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+            className="p-1.5 text-[#334155]/80 hover:text-[#334155] hover:bg-white/70 rounded-[10px] transition-colors"
             aria-label="Close"
           >
             <X className="w-5 h-5" />
@@ -91,14 +91,14 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
         </div>
 
         {/* Sub-tabs selector */}
-        <div className="flex border-b border-slate-100 bg-slate-50/70 p-1">
+        <div className="flex border-b border-[#A7D8F5]/50 bg-[#FFFCF4] p-1.5 gap-1">
           <button
             type="button"
             onClick={() => setActiveSubTab('profile')}
-            className={`flex-1 py-2 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-all ${
+            className={`flex-1 py-2 text-xs font-medium rounded-[12px] flex items-center justify-center gap-1.5 transition-all ${
               activeSubTab === 'profile'
-                ? 'bg-white text-emerald-800 shadow-xs border border-slate-200/60'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#65C7F7] text-[#0c4a6e] shadow-xs font-semibold'
+                : 'text-[#334155] hover:bg-[#E8F6FE]'
             }`}
           >
             <User className="w-3.5 h-3.5" />
@@ -107,10 +107,10 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
           <button
             type="button"
             onClick={() => setActiveSubTab('password')}
-            className={`flex-1 py-2 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-all ${
+            className={`flex-1 py-2 text-xs font-medium rounded-[12px] flex items-center justify-center gap-1.5 transition-all ${
               activeSubTab === 'password'
-                ? 'bg-white text-emerald-800 shadow-xs border border-slate-200/60'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#65C7F7] text-[#0c4a6e] shadow-xs font-semibold'
+                : 'text-[#334155] hover:bg-[#E8F6FE]'
             }`}
           >
             <KeyRound className="w-3.5 h-3.5" />
@@ -122,19 +122,19 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
         {activeSubTab === 'profile' && (
           <form onSubmit={handleSaveProfile} className="p-6 space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[#334155] mb-1">
                 ชื่อผู้ใช้ (Username)
               </label>
               <input
                 type="text"
                 disabled
                 value={currentUser.username}
-                className="w-full px-3 py-2 text-sm bg-slate-100 border border-slate-200 rounded-lg text-slate-500 font-mono cursor-not-allowed"
+                className="w-full px-3 py-2 text-sm bg-slate-100 border border-slate-200 rounded-[12px] text-slate-500 font-mono cursor-not-allowed"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[#334155] mb-1">
                 ชื่อ - นามสกุล / ตำแหน่ง
               </label>
               <input
@@ -143,24 +143,24 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="เช่น ครูสมชาย สว่างจิตต์ หรือ ผู้ดูแลระบบ"
-                className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"
+                className="w-full px-3 py-2 text-sm bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7] focus:bg-white"
               />
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-[11px] text-slate-500 mt-1">
                 ชื่อนี้จะปรากฏในรายงานและประวัติการบันทึกคะแนนความดี
               </p>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3 py-2 text-xs text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+                className="px-4 py-2 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-[14px] transition-colors min-h-[38px]"
               >
                 ยกเลิก
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-xs transition-colors flex items-center gap-1.5"
+                className="px-4 py-2 text-xs font-semibold bg-[#65C7F7] hover:bg-sky-400 text-[#0c4a6e] border border-sky-400 rounded-[14px] shadow-xs transition-colors flex items-center gap-1.5 min-h-[38px]"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>บันทึกชื่อ - นามสกุล</span>
@@ -173,7 +173,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
         {activeSubTab === 'password' && (
           <form onSubmit={handleSavePassword} className="p-6 space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[#334155] mb-1">
                 รหัสผ่านใหม่
               </label>
               <input
@@ -182,12 +182,12 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="กรอกรหัสผ่านใหม่"
-                className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"
+                className="w-full px-3 py-2 text-sm bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7] focus:bg-white"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[#334155] mb-1">
                 ยืนยันรหัสผ่านใหม่
               </label>
               <input
@@ -196,21 +196,21 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="กรอกรหัสผ่านใหม่อีกครั้ง"
-                className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"
+                className="w-full px-3 py-2 text-sm bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7] focus:bg-white"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3 py-2 text-xs text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+                className="px-4 py-2 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-[14px] transition-colors min-h-[38px]"
               >
                 ยกเลิก
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg shadow-xs transition-colors flex items-center gap-1.5"
+                className="px-4 py-2 text-xs font-semibold bg-[#D8C9FF] hover:bg-purple-300 text-[#334155] border border-purple-300 rounded-[14px] shadow-xs transition-colors flex items-center gap-1.5 min-h-[38px]"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>ยืนยันเปลี่ยนรหัสผ่าน</span>

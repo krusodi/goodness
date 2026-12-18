@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { SignatureSettingsModal } from './SignatureSettingsModal';
 import { exportElementToWord } from '../utils/exportWord';
+import { KawaiiIllustration } from './KawaiiMascot';
 
 interface ReportsViewProps {
   initialStudentId?: string | null;
@@ -261,58 +262,65 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
   return (
     <div className="space-y-6 pb-12">
       {/* Top Header */}
-      <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-700 mb-1">
-            <FileText className="w-4 h-4 text-emerald-600" />
-            <span>ระบบออกรายงานและสถิติ</span>
+      <div className="bg-gradient-to-r from-white via-[#F6F3FF] to-[#EBF8FF] rounded-[20px] p-5 sm:p-6 shadow-[0_6px_22px_rgba(216,201,255,0.22)] border border-[#D8C9FF] flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
+        <div className="flex items-center gap-4">
+          <KawaiiIllustration
+            variant="kit"
+            alt="อุปกรณ์การเรียนและสมุดรายงานความดี"
+            className="w-16 h-16 sm:w-20 sm:h-20 rounded-[18px] border-2 border-[#D8C9FF] shadow-sm shrink-0 bg-white"
+          />
+          <div>
+            <div className="flex items-center gap-2 text-xs font-semibold text-indigo-700 mb-1">
+              <FileText className="w-4 h-4 text-sky-500" />
+              <span>ระบบออกรายงานและสถิติ</span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-semibold text-[#334155] tracking-tight">
+              รายงานผลคะแนนความดีและความประพฤติ 📊
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              ดูและพิมพ์รายงานรายบุคคล, รายวัน, รายเดือน และสรุปตารางอันดับประจำเดือนได้เลยนะ
+            </p>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-            รายงานผลคะแนนความดีและความประพฤติ
-          </h1>
-          <p className="text-xs text-slate-500 mt-1">
-            ดูและพิมพ์รายงานรายบุคคล, รายวัน, รายเดือน และสรุปตารางอันดับประจำเดือน
-          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 self-start md:self-center">
           <button
             onClick={() => setSignatureModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-emerald-800 bg-white hover:bg-emerald-50 border border-emerald-200 rounded-xl shadow-xs transition-all"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[42px] text-xs sm:text-sm font-medium text-[#334155] bg-[#EDE8FF] hover:bg-[#D8C9FF]/70 border border-[#D8C9FF] rounded-[14px] shadow-2xs transition-all hover:-translate-y-0.5"
             title="กำหนดและแก้ไขชื่อผู้ลงนามท้ายกระดาษรายงาน"
           >
-            <PenTool className="w-4 h-4 text-emerald-600" />
+            <PenTool className="w-4 h-4 text-indigo-600" />
             <span>กำหนดชื่อผู้ลงนาม</span>
           </button>
 
           <button
             onClick={handlePrint}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl border border-slate-200 transition-all cursor-pointer shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[42px] text-xs sm:text-sm font-medium text-[#334155] bg-[#FFFCF4] hover:bg-[#FFE69A]/60 rounded-[14px] border border-[#FFE69A] transition-all cursor-pointer shadow-2xs hover:-translate-y-0.5"
             title="พิมพ์หน้านี้ / บันทึกเป็น PDF"
           >
-            <Printer className="w-4 h-4 text-slate-600" />
+            <Printer className="w-4 h-4 text-amber-600" />
             <span>พิมพ์</span>
           </button>
 
           <button
             onClick={handleExportWord}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-bold text-blue-800 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl transition-all cursor-pointer shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[42px] text-xs sm:text-sm font-semibold text-[#0c4a6e] bg-[#E8F6FE] hover:bg-[#A7D8F5]/70 border border-[#A7D8F5] rounded-[14px] transition-all cursor-pointer shadow-2xs hover:-translate-y-0.5"
             title="ส่งออกเอกสารและเปิดด้วย Microsoft Word (.doc)"
           >
-            <FileText className="w-4 h-4 text-blue-600" />
+            <FileText className="w-4 h-4 text-sky-600" />
             <span>Word</span>
           </button>
         </div>
       </div>
 
       {/* Report Sub-Tabs (No-Print) */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3 no-print">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[#A7D8F5]/60 pb-3 no-print">
         <button
           onClick={() => setReportType('individual')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-[14px] text-xs sm:text-sm font-medium transition-all hover:-translate-y-0.5 ${
             reportType === 'individual'
-              ? 'bg-emerald-600 text-white shadow-xs'
-              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+              ? 'bg-[#65C7F7] text-[#0c4a6e] border border-sky-400 shadow-xs font-semibold'
+              : 'bg-white text-[#334155] hover:bg-[#E8F6FE] border border-[#A7D8F5]/80'
           }`}
         >
           <User className="w-4 h-4" />
@@ -321,10 +329,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
 
         <button
           onClick={() => setReportType('daily')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-[14px] text-xs sm:text-sm font-medium transition-all hover:-translate-y-0.5 ${
             reportType === 'daily'
-              ? 'bg-emerald-600 text-white shadow-xs'
-              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+              ? 'bg-[#65C7F7] text-[#0c4a6e] border border-sky-400 shadow-xs font-semibold'
+              : 'bg-white text-[#334155] hover:bg-[#E8F6FE] border border-[#A7D8F5]/80'
           }`}
         >
           <Calendar className="w-4 h-4" />
@@ -333,10 +341,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
 
         <button
           onClick={() => setReportType('monthly')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-[14px] text-xs sm:text-sm font-medium transition-all hover:-translate-y-0.5 ${
             reportType === 'monthly'
-              ? 'bg-emerald-600 text-white shadow-xs'
-              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+              ? 'bg-[#65C7F7] text-[#0c4a6e] border border-sky-400 shadow-xs font-semibold'
+              : 'bg-white text-[#334155] hover:bg-[#E8F6FE] border border-[#A7D8F5]/80'
           }`}
         >
           <CalendarDays className="w-4 h-4" />
@@ -345,10 +353,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
 
         <button
           onClick={() => setReportType('monthly_summary')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-[14px] text-xs sm:text-sm font-medium transition-all hover:-translate-y-0.5 ${
             reportType === 'monthly_summary'
-              ? 'bg-emerald-600 text-white shadow-xs'
-              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+              ? 'bg-[#65C7F7] text-[#0c4a6e] border border-sky-400 shadow-xs font-semibold'
+              : 'bg-white text-[#334155] hover:bg-[#E8F6FE] border border-[#A7D8F5]/80'
           }`}
         >
           <Trophy className="w-4 h-4" />
@@ -357,10 +365,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
 
         <button
           onClick={() => setReportType('cumulative_range')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-[14px] text-xs sm:text-sm font-medium transition-all hover:-translate-y-0.5 ${
             reportType === 'cumulative_range'
-              ? 'bg-emerald-600 text-white shadow-xs'
-              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+              ? 'bg-[#65C7F7] text-[#0c4a6e] border border-sky-400 shadow-xs font-semibold'
+              : 'bg-white text-[#334155] hover:bg-[#E8F6FE] border border-[#A7D8F5]/80'
           }`}
         >
           <TrendingUp className="w-4 h-4" />
@@ -390,15 +398,15 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
       {reportType === 'individual' && (
         <div className="space-y-6">
           {/* Student Selector Toolbar */}
-          <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+          <div className="bg-white rounded-[20px] p-4 border border-[#A7D8F5]/80 shadow-[0_6px_22px_rgba(167,216,245,0.16)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
             <div className="flex items-center gap-3">
-              <label className="text-xs font-semibold text-slate-700 whitespace-nowrap">
+              <label className="text-xs sm:text-sm font-semibold text-[#334155] whitespace-nowrap">
                 เลือกนักเรียน:
               </label>
               <select
                 value={selectedStudentId}
                 onChange={(e) => setSelectedStudentId(e.target.value)}
-                className="text-xs px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 font-medium focus:outline-none focus:ring-1 focus:ring-emerald-500 max-w-xs"
+                className="text-xs sm:text-sm px-3 py-2 bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] text-[#334155] font-medium focus:outline-none focus:ring-2 focus:ring-[#65C7F7] max-w-xs"
               >
                 {students.length === 0 ? (
                   <option value="">-- ยังไม่มีรายชื่อนักเรียน --</option>
@@ -414,13 +422,13 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
 
             {/* Inline Quick Action Buttons for Logged-In Teachers */}
             {currentUser && currentStudent && (
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   onClick={() => {
                     setQuickActionModal('merit');
                     setQuickBehavior('ช่วยเหลือเพื่อน');
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-lg transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] text-xs font-semibold text-[#1e5c3a] bg-[#E9F9F0] hover:bg-[#B8E8CE]/60 border border-[#B8E8CE] rounded-[14px] transition-colors"
                 >
                   <PlusCircle className="w-3.5 h-3.5 text-emerald-600" />
                   <span>➕ เพิ่มความดีได้เลย</span>
@@ -431,9 +439,9 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
                     setQuickActionModal('demerit');
                     setQuickBehavior('คุยในห้องเรียน');
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-300 rounded-lg transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] text-xs font-semibold text-[#881337] bg-[#FFE8EF] hover:bg-[#FFBFD3]/60 border border-[#FFBFD3] rounded-[14px] transition-colors"
                 >
-                  <MinusCircle className="w-3.5 h-3.5 text-rose-600" />
+                  <MinusCircle className="w-3.5 h-3.5 text-rose-500" />
                   <span>➖ หักคะแนนได้เลย</span>
                 </button>
               </div>
@@ -443,18 +451,18 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
           {currentStudent && csStyles ? (
             <div className="space-y-6">
               {/* Individual Profile & Score Summary Cards */}
-              <div className={`bg-white rounded-2xl p-5 border shadow-xs ${csStyles.borderClass}`}>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+              <div className={`bg-white rounded-[20px] p-5 border shadow-[0_6px_22px_rgba(167,216,245,0.16)] ${csStyles.borderClass} print:rounded-none print:shadow-none`}>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#A7D8F5]/40">
                   <div className="flex items-center gap-3">
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-bold text-lg border ${csStyles.avatarClass}`}>
+                    <div className={`w-12 h-12 rounded-[14px] flex items-center justify-center font-bold text-lg border ${csStyles.avatarClass}`}>
                       {currentStudent.student_no}
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold border ${csStyles.badgeClass}`}>
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded-[8px] text-xs font-semibold border ${csStyles.badgeClass}`}>
                           {csStyles.label}
                         </span>
-                        <h2 className={`text-xl font-bold ${csStyles.textClass}`}>
+                        <h2 className={`text-xl font-semibold ${csStyles.textClass}`}>
                           {currentStudent.student_name}
                         </h2>
                       </div>
@@ -466,12 +474,12 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
 
                   <div className="flex items-center gap-3 text-right">
                     <div>
-                      <div className="text-[11px] text-slate-400 font-medium uppercase">ผลคะแนนรวมสุทธิ</div>
+                      <div className="text-[11px] text-slate-500 font-medium">ผลคะแนนรวมสุทธิ</div>
                       <div className="text-3xl font-extrabold tabular-nums">
                         <span className={studentNetScore >= 0 ? 'text-emerald-700' : 'text-rose-700'}>
                           {studentNetScore}
                         </span>
-                        <span className="text-xs font-normal text-slate-400 ml-1">คะแนน</span>
+                        <span className="text-xs font-normal text-slate-500 ml-1">คะแนน</span>
                       </div>
                     </div>
                   </div>
@@ -479,28 +487,28 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
 
                 {/* Score Breakdown Strip */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4">
-                  <div className="p-3 bg-amber-50/60 border border-amber-200/60 rounded-xl text-center">
-                    <div className="text-xs font-semibold text-amber-800 whitespace-nowrap">✅ คะแนนความดี (+)</div>
-                    <div className="text-xl font-bold text-emerald-600 mt-1 tabular-nums">
+                  <div className="p-3.5 bg-[#FFF9E2] border border-[#FFE69A] rounded-[16px] text-center">
+                    <div className="text-xs font-semibold text-amber-900 whitespace-nowrap">✅ คะแนนความดี (+)</div>
+                    <div className="text-xl font-bold text-emerald-700 mt-1 tabular-nums">
                       +{studentMeritScore}
                     </div>
-                    <div className="text-[11px] text-slate-500 whitespace-nowrap">จาก {studentMerits.length} รายการ</div>
+                    <div className="text-[11px] text-slate-600 whitespace-nowrap">จาก {studentMerits.length} รายการ</div>
                   </div>
 
-                  <div className="p-3 bg-rose-50/60 border border-rose-200/60 rounded-xl text-center">
-                    <div className="text-xs font-semibold text-rose-800 whitespace-nowrap">❌ คะแนนที่ถูกหัก (-)</div>
-                    <div className="text-xl font-bold text-rose-600 mt-1 tabular-nums">
+                  <div className="p-3.5 bg-[#FFE8EF] border border-[#FFBFD3] rounded-[16px] text-center">
+                    <div className="text-xs font-semibold text-[#881337] whitespace-nowrap">❌ คะแนนที่ถูกหัก (-)</div>
+                    <div className="text-xl font-bold text-rose-700 mt-1 tabular-nums">
                       -{studentDemeritScore}
                     </div>
-                    <div className="text-[11px] text-slate-500 whitespace-nowrap">จาก {studentDemerits.length} รายการ</div>
+                    <div className="text-[11px] text-slate-600 whitespace-nowrap">จาก {studentDemerits.length} รายการ</div>
                   </div>
 
-                  <div className="p-3 bg-emerald-50/60 border border-emerald-200/60 rounded-xl text-center">
-                    <div className="text-xs font-semibold text-emerald-900 whitespace-nowrap">📈 คะแนนสุทธิ</div>
-                    <div className="text-xl font-bold text-emerald-700 mt-1 tabular-nums">
+                  <div className="p-3.5 bg-[#E9F9F0] border border-[#B8E8CE] rounded-[16px] text-center">
+                    <div className="text-xs font-semibold text-[#1e5c3a] whitespace-nowrap">📈 คะแนนสุทธิ</div>
+                    <div className="text-xl font-bold text-[#1e5c3a] mt-1 tabular-nums">
                       {studentNetScore}
                     </div>
-                    <div className="text-[11px] text-slate-500 whitespace-nowrap">
+                    <div className="text-[11px] text-slate-600 whitespace-nowrap">
                       {studentNetScore >= 20 ? 'ระดับดีเยี่ยม' : studentNetScore >= 10 ? 'ระดับดีมาก' : 'ระดับปกติ'}
                     </div>
                   </div>
@@ -510,10 +518,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
               {/* Two Detailed Tables: All Merits & All Demerits */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Merit Records Table */}
-                <div className="bg-white rounded-2xl border border-slate-100 shadow-xs overflow-hidden">
-                  <div className="px-4 py-3 bg-amber-50/50 border-b border-amber-100 flex items-center justify-between">
-                    <h3 className="font-bold text-xs sm:text-sm text-amber-950 flex items-center gap-1.5">
-                      <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
+                <div className="bg-white rounded-[20px] border border-[#FFE69A] shadow-[0_6px_22px_rgba(255,230,154,0.16)] overflow-hidden print:rounded-none print:shadow-none print:border-slate-300">
+                  <div className="px-4 py-3 bg-[#FFF9E2] border-b border-[#FFE69A] flex items-center justify-between">
+                    <h3 className="font-semibold text-xs sm:text-sm text-[#334155] flex items-center gap-1.5">
+                      <Star className="w-4 h-4 text-amber-500 fill-amber-400" />
                       <span>รายการความดีทั้งหมด ({studentMerits.length})</span>
                     </h3>
                     <span className="text-xs font-bold text-emerald-700">+{studentMeritScore} คะแนน</span>
@@ -521,7 +529,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
 
                   <div className="overflow-x-auto max-h-72 overflow-y-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-50 text-slate-600 border-b border-slate-100 sticky top-0 font-semibold">
+                      <thead className="bg-[#FFFCF4] text-[#334155] border-b border-[#FFE69A]/70 sticky top-0 font-semibold">
                         <tr>
                           <th className="py-2 px-3 w-32 min-w-[125px] whitespace-nowrap">วันที่ / เวลา</th>
                           <th className="py-2 px-3">พฤติกรรมความดี</th>
@@ -561,9 +569,9 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
                 </div>
 
                 {/* Demerit Records Table */}
-                <div className="bg-white rounded-2xl border border-slate-100 shadow-xs overflow-hidden">
-                  <div className="px-4 py-3 bg-rose-50/50 border-b border-rose-100 flex items-center justify-between">
-                    <h3 className="font-bold text-xs sm:text-sm text-rose-950 flex items-center gap-1.5">
+                <div className="bg-white rounded-[20px] border border-[#FFBFD3] shadow-[0_6px_22px_rgba(255,191,211,0.16)] overflow-hidden print:rounded-none print:shadow-none print:border-slate-300">
+                  <div className="px-4 py-3 bg-[#FFE8EF] border-b border-[#FFBFD3] flex items-center justify-between">
+                    <h3 className="font-semibold text-xs sm:text-sm text-[#881337] flex items-center gap-1.5">
                       <AlertTriangle className="w-4 h-4 text-rose-500" />
                       <span>รายการหักคะแนนทั้งหมด ({studentDemerits.length})</span>
                     </h3>
@@ -572,7 +580,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
 
                   <div className="overflow-x-auto max-h-72 overflow-y-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-50 text-slate-600 border-b border-slate-100 sticky top-0 font-semibold">
+                      <thead className="bg-[#FFFCF4] text-[#334155] border-b border-[#FFBFD3]/70 sticky top-0 font-semibold">
                         <tr>
                           <th className="py-2 px-3 w-32 min-w-[125px] whitespace-nowrap">วันที่ / เวลา</th>
                           <th className="py-2 px-3">พฤติกรรมที่หักคะแนน</th>
@@ -630,26 +638,26 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
       {/* ----------------- SUB-TAB 2: DAILY REPORT ----------------- */}
       {reportType === 'daily' && (
         <div className="space-y-6">
-          <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-xs flex flex-wrap items-center justify-between gap-3 no-print">
+          <div className="bg-white rounded-[20px] p-4 border border-[#A7D8F5]/80 shadow-[0_6px_22px_rgba(167,216,245,0.16)] flex flex-wrap items-center justify-between gap-3 no-print">
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-emerald-600" />
-                <label className="text-xs font-semibold text-slate-700">เลือกวันที่:</label>
+                <Calendar className="w-4 h-4 text-sky-500" />
+                <label className="text-xs font-semibold text-[#334155]">เลือกวันที่:</label>
                 <input
                   type="date"
                   value={dailyDate}
                   onChange={(e) => setDailyDate(e.target.value)}
-                  className="text-xs px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-500 min-w-[145px] font-mono whitespace-nowrap"
+                  className="text-xs px-3 py-1.5 bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7] min-w-[145px] font-mono whitespace-nowrap"
                 />
               </div>
 
               <div className="flex items-center gap-1.5">
-                <Filter className="w-4 h-4 text-slate-400" />
-                <label className="text-xs font-semibold text-slate-700">กรองตามนักเรียน:</label>
+                <Filter className="w-4 h-4 text-sky-500" />
+                <label className="text-xs font-semibold text-[#334155]">กรองตามนักเรียน:</label>
                 <select
                   value={dailyStudentFilter}
                   onChange={(e) => setDailyStudentFilter(e.target.value)}
-                  className="text-xs px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="text-xs px-3 py-1.5 bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7]"
                 >
                   <option value="all">นักเรียนทุกคน</option>
                   {students.map((st) => (
@@ -661,16 +669,16 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
               </div>
             </div>
 
-            <div className="text-xs text-slate-500">
+            <div className="text-xs text-[#334155] bg-[#E8F6FE] px-3 py-1.5 rounded-[12px] border border-[#A7D8F5]">
               พบบันทึกทั้งหมด <strong>{dailyRecords.length}</strong> รายการ
             </div>
           </div>
 
           {/* Daily Table (A4 Print Optimized) */}
-          <div className="bg-white rounded-2xl border border-slate-100 shadow-xs overflow-hidden print:border-none print:shadow-none print:rounded-none">
+          <div className="bg-white rounded-[20px] border border-[#A7D8F5]/80 shadow-[0_6px_22px_rgba(167,216,245,0.16)] overflow-hidden print:border-none print:shadow-none print:rounded-none">
             <div className="overflow-x-auto print:overflow-visible">
               <table className="w-full min-w-[700px] print:min-w-0 print:w-full print:table-fixed text-left text-xs sm:text-sm border-collapse">
-                <thead className="bg-slate-50 text-slate-600 border-b border-slate-200 font-semibold print:bg-slate-100 print:text-black">
+                <thead className="bg-[#FFFCF4] text-[#334155] border-b border-[#A7D8F5]/60 font-semibold print:bg-slate-100 print:text-black">
                   <tr>
                     <th className="py-2.5 px-3 w-20 whitespace-nowrap text-center print:w-[12%] print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10pt]">เวลา</th>
                     <th className="py-2.5 px-3 w-16 text-center whitespace-nowrap print:w-[8%] print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10pt]">เลขที่</th>
@@ -765,11 +773,11 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
       {/* ----------------- SUB-TAB 3: MONTHLY REPORT ----------------- */}
       {reportType === 'monthly' && (
         <div className="space-y-6">
-          <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-xs flex flex-wrap items-center justify-between gap-3 no-print">
+          <div className="bg-white rounded-[20px] p-4 border border-[#A7D8F5]/80 shadow-[0_6px_22px_rgba(167,216,245,0.16)] flex flex-wrap items-center justify-between gap-3 no-print">
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-1.5">
-                <CalendarDays className="w-4 h-4 text-emerald-600" />
-                <label className="text-xs font-semibold text-slate-700">ปีการศึกษา:</label>
+                <CalendarDays className="w-4 h-4 text-sky-500" />
+                <label className="text-xs font-semibold text-[#334155]">ปีการศึกษา:</label>
                 <div className="flex items-center gap-1">
                   <select
                     value={monthlyYear}
@@ -780,7 +788,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
                         setMonthlyYear(e.target.value);
                       }
                     }}
-                    className="text-xs px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-500 font-medium"
+                    className="text-xs px-3 py-1.5 bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7] font-medium"
                   >
                     {academicYears.map((yr) => (
                       <option key={yr} value={yr}>
@@ -793,19 +801,19 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
                     type="button"
                     onClick={() => setAcademicYearModalOpen(true)}
                     title="จัดการตัวกรองปีการศึกษา"
-                    className="p-1.5 text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 border border-slate-200 rounded-lg transition-colors"
+                    className="p-2 text-sky-600 hover:bg-[#E8F6FE] border border-[#A7D8F5] rounded-[12px] transition-colors"
                   >
-                    <Calendar className="w-3.5 h-3.5 text-emerald-600" />
+                    <Calendar className="w-3.5 h-3.5 text-sky-600" />
                   </button>
                 </div>
               </div>
 
               <div className="flex items-center gap-1.5">
-                <label className="text-xs font-semibold text-slate-700">เดือน:</label>
+                <label className="text-xs font-semibold text-[#334155]">เดือน:</label>
                 <select
                   value={monthlyMonth}
                   onChange={(e) => setMonthlyMonth(e.target.value)}
-                  className="text-xs px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="text-xs px-3 py-1.5 bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7]"
                 >
                   {THAI_MONTHS.map((m) => (
                     <option key={m.value} value={m.value}>
@@ -816,11 +824,11 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
               </div>
 
               <div className="flex items-center gap-1.5">
-                <label className="text-xs font-semibold text-slate-700">กรองนักเรียน:</label>
+                <label className="text-xs font-semibold text-[#334155]">กรองนักเรียน:</label>
                 <select
                   value={monthlyStudentFilter}
                   onChange={(e) => setMonthlyStudentFilter(e.target.value)}
-                  className="text-xs px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="text-xs px-3 py-1.5 bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7]"
                 >
                   <option value="all">ทุกคน</option>
                   {students.map((st) => {
@@ -836,16 +844,16 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
               </div>
             </div>
 
-            <div className="text-xs text-slate-500">
+            <div className="text-xs text-[#334155] bg-[#E8F6FE] px-3 py-1.5 rounded-[12px] border border-[#A7D8F5]">
               พบบันทึกทั้งหมด <strong>{monthlyRecords.length}</strong> รายการ
             </div>
           </div>
 
           {/* Monthly Table (A4 Print Optimized) */}
-          <div className="bg-white rounded-2xl border border-slate-100 shadow-xs overflow-hidden print:border-none print:shadow-none print:rounded-none">
+          <div className="bg-white rounded-[20px] border border-[#A7D8F5]/80 shadow-[0_6px_22px_rgba(167,216,245,0.16)] overflow-hidden print:border-none print:shadow-none print:rounded-none">
             <div className="overflow-x-auto print:overflow-visible">
               <table className="w-full min-w-[700px] print:min-w-0 print:w-full print:table-fixed text-left text-xs sm:text-sm border-collapse">
-                <thead className="bg-slate-50 text-slate-600 border-b border-slate-200 font-semibold print:bg-slate-100 print:text-black">
+                <thead className="bg-[#FFFCF4] text-[#334155] border-b border-[#A7D8F5]/60 font-semibold print:bg-slate-100 print:text-black">
                   <tr>
                     <th className="py-2.5 px-3 w-32 min-w-[125px] whitespace-nowrap text-center print:w-[14%] print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10pt]">วันที่</th>
                     <th className="py-2.5 px-3 w-16 text-center whitespace-nowrap print:w-[8%] print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10pt]">เลขที่</th>
@@ -940,11 +948,11 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
       {/* ----------------- SUB-TAB 4: MONTHLY SCORE SUMMARY (LEADERBOARD) ----------------- */}
       {reportType === 'monthly_summary' && (
         <div className="space-y-6">
-          <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-xs flex flex-wrap items-center justify-between gap-3 no-print">
+          <div className="bg-white rounded-[20px] p-4 border border-[#A7D8F5]/80 shadow-[0_6px_22px_rgba(167,216,245,0.16)] flex flex-wrap items-center justify-between gap-3 no-print">
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-1.5">
-                <Trophy className="w-4 h-4 text-emerald-600" />
-                <label className="text-xs font-semibold text-slate-700">ปีการศึกษา:</label>
+                <Trophy className="w-4 h-4 text-amber-500" />
+                <label className="text-xs font-semibold text-[#334155]">ปีการศึกษา:</label>
                 <div className="flex items-center gap-1">
                   <select
                     value={summaryYear}
@@ -955,7 +963,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
                         setSummaryYear(e.target.value);
                       }
                     }}
-                    className="text-xs px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-500 font-medium"
+                    className="text-xs px-3 py-1.5 bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7] font-medium"
                   >
                     {academicYears.map((yr) => (
                       <option key={yr} value={yr}>
@@ -968,19 +976,19 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
                     type="button"
                     onClick={() => setAcademicYearModalOpen(true)}
                     title="จัดการตัวกรองปีการศึกษา"
-                    className="p-1.5 text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 border border-slate-200 rounded-lg transition-colors"
+                    className="p-2 text-sky-600 hover:bg-[#E8F6FE] border border-[#A7D8F5] rounded-[12px] transition-colors"
                   >
-                    <Calendar className="w-3.5 h-3.5 text-emerald-600" />
+                    <Calendar className="w-3.5 h-3.5 text-sky-600" />
                   </button>
                 </div>
               </div>
 
               <div className="flex items-center gap-1.5">
-                <label className="text-xs font-semibold text-slate-700">เดือน:</label>
+                <label className="text-xs font-semibold text-[#334155]">เดือน:</label>
                 <select
                   value={summaryMonth}
                   onChange={(e) => setSummaryMonth(e.target.value)}
-                  className="text-xs px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="text-xs px-3 py-1.5 bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7]"
                 >
                   {THAI_MONTHS.map((m) => (
                     <option key={m.value} value={m.value}>
@@ -991,16 +999,16 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
               </div>
             </div>
 
-            <div className="text-xs text-emerald-800 font-semibold">
+            <div className="text-xs text-[#334155] bg-[#FFF9E2] px-3 py-1.5 rounded-[12px] border border-[#FFE69A] font-semibold">
               ตารางอันดับคะแนนประจำเดือน {THAI_MONTHS.find(m => m.value === summaryMonth)?.label}
             </div>
           </div>
 
           {/* Monthly Leaderboard Table (A4 Print Optimized) */}
-          <div className="bg-white rounded-2xl border border-slate-100 shadow-xs overflow-hidden print:border-none print:shadow-none print:rounded-none">
+          <div className="bg-white rounded-[20px] border border-[#A7D8F5]/80 shadow-[0_6px_22px_rgba(167,216,245,0.16)] overflow-hidden print:border-none print:shadow-none print:rounded-none">
             <div className="overflow-x-auto print:overflow-visible">
               <table className="w-full min-w-[780px] print:min-w-0 print:w-full print:table-fixed text-left text-xs sm:text-sm border-collapse">
-                <thead className="bg-slate-50 text-slate-600 border-b border-slate-200 font-semibold print:bg-slate-100 print:text-black">
+                <thead className="bg-[#FFFCF4] text-[#334155] border-b border-[#A7D8F5]/60 font-semibold print:bg-slate-100 print:text-black">
                   <tr>
                     <th className="py-3 px-4 text-center w-24 whitespace-nowrap print:w-[10%] print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10pt]">อันดับ</th>
                     <th className="py-3 px-3 text-center w-16 whitespace-nowrap print:w-[8%] print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10pt]">เลขที่</th>
@@ -1102,17 +1110,17 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
       {reportType === 'cumulative_range' && (
         <div className="space-y-6">
           {/* Range Picker Toolbar */}
-          <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-xs space-y-3 no-print">
+          <div className="bg-white rounded-[20px] p-4 border border-[#A7D8F5]/80 shadow-[0_6px_22px_rgba(167,216,245,0.16)] space-y-3 no-print">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3">
                 {/* Start Month + Year */}
-                <div className="flex flex-wrap items-center gap-1.5 bg-emerald-50/70 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                <div className="flex flex-wrap items-center gap-1.5 bg-[#E9F9F0] border border-[#B8E8CE] px-3 py-1.5 rounded-[14px]">
                   <CalendarDays className="w-4 h-4 text-emerald-600" />
-                  <label className="text-xs font-bold text-emerald-900">ตั้งแต่เดือน:</label>
+                  <label className="text-xs font-semibold text-[#1e5c3a]">ตั้งแต่เดือน:</label>
                   <select
                     value={rangeStartMonth}
                     onChange={(e) => setRangeStartMonth(e.target.value)}
-                    className="text-xs px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                    className="text-xs px-2.5 py-1.5 bg-white border border-[#B8E8CE] rounded-[12px] text-[#334155] font-semibold focus:outline-none focus:ring-2 focus:ring-[#65C7F7]"
                   >
                     {THAI_MONTHS.map((m) => (
                       <option key={m.value} value={m.value}>
@@ -1129,7 +1137,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
                         setRangeStartYear(e.target.value);
                       }
                     }}
-                    className="text-xs px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                    className="text-xs px-2.5 py-1.5 bg-white border border-[#B8E8CE] rounded-[12px] text-[#334155] font-semibold focus:outline-none focus:ring-2 focus:ring-[#65C7F7]"
                   >
                     {academicYears.map((yr) => (
                       <option key={yr} value={yr}>
@@ -1140,16 +1148,16 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
                   </select>
                 </div>
 
-                <span className="text-xs font-bold text-slate-500">จนถึง</span>
+                <span className="text-xs font-semibold text-slate-500">จนถึง</span>
 
                 {/* End Month + Year */}
-                <div className="flex flex-wrap items-center gap-1.5 bg-sky-50/70 border border-sky-200 px-3 py-1.5 rounded-xl">
+                <div className="flex flex-wrap items-center gap-1.5 bg-[#E8F6FE] border border-[#A7D8F5] px-3 py-1.5 rounded-[14px]">
                   <CalendarDays className="w-4 h-4 text-sky-600" />
-                  <label className="text-xs font-bold text-sky-900">จนถึงเดือน:</label>
+                  <label className="text-xs font-semibold text-[#0c4a6e]">จนถึงเดือน:</label>
                   <select
                     value={rangeEndMonth}
                     onChange={(e) => setRangeEndMonth(e.target.value)}
-                    className="text-xs px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                    className="text-xs px-2.5 py-1.5 bg-white border border-[#A7D8F5] rounded-[12px] text-[#334155] font-semibold focus:outline-none focus:ring-2 focus:ring-[#65C7F7]"
                   >
                     {THAI_MONTHS.map((m) => (
                       <option key={m.value} value={m.value}>
@@ -1166,7 +1174,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
                         setRangeEndYear(e.target.value);
                       }
                     }}
-                    className="text-xs px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                    className="text-xs px-2.5 py-1.5 bg-white border border-[#A7D8F5] rounded-[12px] text-[#334155] font-semibold focus:outline-none focus:ring-2 focus:ring-[#65C7F7]"
                   >
                     {academicYears.map((yr) => (
                       <option key={yr} value={yr}>
@@ -1180,12 +1188,12 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
 
               {/* Sort selector */}
               <div className="flex items-center gap-1.5">
-                <Filter className="w-3.5 h-3.5 text-slate-500" />
-                <label className="text-xs font-semibold text-slate-600">เรียงตาม:</label>
+                <Filter className="w-3.5 h-3.5 text-sky-500" />
+                <label className="text-xs font-semibold text-[#334155]">เรียงตาม:</label>
                 <select
                   value={rangeSortBy}
                   onChange={(e) => setRangeSortBy(e.target.value === 'student_no' ? 'student_no' : 'rank')}
-                  className="text-xs px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="text-xs px-2.5 py-1.5 bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] text-[#334155] font-semibold focus:outline-none focus:ring-2 focus:ring-[#65C7F7]"
                 >
                   <option value="rank">อันดับคะแนนรวม (มาก → น้อย)</option>
                   <option value="student_no">เลขที่นักเรียน (1 → N)</option>
@@ -1194,7 +1202,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
             </div>
 
             {/* Quick Presets & Selected Period Summary */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#A7D8F5]/40">
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
                 <span className="font-semibold text-slate-500 mr-1">ช่วงเวลาด่วน:</span>
                 <button
@@ -1206,7 +1214,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
                     setRangeEndMonth('10');
                     setRangeEndYear(yr);
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 text-slate-700 font-semibold transition-colors cursor-pointer"
+                  className="px-3 py-1.5 rounded-[14px] bg-[#FFFCF4] hover:bg-[#E9F9F0] border border-[#A7D8F5] hover:border-[#B8E8CE] text-[#334155] font-medium transition-colors cursor-pointer"
                 >
                   เทอม 1 (พ.ค. - ต.ค.)
                 </button>
@@ -1219,7 +1227,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
                     setRangeEndMonth('03');
                     setRangeEndYear((yrNum + 1).toString());
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 text-slate-700 font-semibold transition-colors cursor-pointer"
+                  className="px-3 py-1.5 rounded-[14px] bg-[#FFFCF4] hover:bg-[#E9F9F0] border border-[#A7D8F5] hover:border-[#B8E8CE] text-[#334155] font-medium transition-colors cursor-pointer"
                 >
                   เทอม 2 (พ.ย. - มี.ค.)
                 </button>
@@ -1232,15 +1240,15 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
                     setRangeEndMonth('12');
                     setRangeEndYear(yr);
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 text-slate-700 font-semibold transition-colors cursor-pointer"
+                  className="px-3 py-1.5 rounded-[14px] bg-[#FFFCF4] hover:bg-[#E9F9F0] border border-[#A7D8F5] hover:border-[#B8E8CE] text-[#334155] font-medium transition-colors cursor-pointer"
                 >
                   ทั้งปี (ม.ค. - ธ.ค.)
                 </button>
               </div>
 
-              <div className="text-xs font-semibold text-emerald-800">
+              <div className="text-xs font-semibold text-[#1e5c3a]">
                 {isRangeReversed ? (
-                  <span className="text-amber-700">
+                  <span className="text-amber-800">
                     หมายเหตุ: ระบบคำนวณช่วง {rangeEndLabel} ถึง {rangeStartLabel} ({rangeFilteredRecords.length} รายการ)
                   </span>
                 ) : (
@@ -1254,34 +1262,34 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
 
           {/* Summary Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="bg-white rounded-xl p-4 border border-slate-100 shadow-xs">
+            <div className="bg-white rounded-[20px] p-4 border border-[#A7D8F5]/80 shadow-xs">
               <div className="text-xs text-slate-500">ช่วงเดือนที่สรุป</div>
-              <div className="text-sm sm:text-base font-bold text-slate-900 mt-1">
+              <div className="text-sm sm:text-base font-bold text-[#334155] mt-1">
                 {isRangeReversed ? `${rangeEndLabel} – ${rangeStartLabel}` : `${rangeStartLabel} – ${rangeEndLabel}`}
               </div>
               <div className="text-[11px] text-slate-500 mt-0.5">{rangeFilteredRecords.length} รายการบันทึก</div>
             </div>
-            <div className="bg-emerald-50/70 rounded-xl p-4 border border-emerald-200 shadow-xs">
-              <div className="text-xs text-emerald-700 font-medium">รวมคะแนนความดี (+)</div>
-              <div className="text-2xl font-bold text-emerald-700 mt-1">+{rangeTotalMerit}</div>
+            <div className="bg-[#E9F9F0] rounded-[20px] p-4 border border-[#B8E8CE] shadow-xs">
+              <div className="text-xs text-[#1e5c3a] font-semibold">รวมคะแนนความดี (+)</div>
+              <div className="text-2xl font-bold text-[#1e5c3a] mt-1">+{rangeTotalMerit}</div>
             </div>
-            <div className="bg-rose-50/70 rounded-xl p-4 border border-rose-200 shadow-xs">
-              <div className="text-xs text-rose-700 font-medium">รวมหักคะแนน (-)</div>
+            <div className="bg-[#FFE8EF] rounded-[20px] p-4 border border-[#FFBFD3] shadow-xs">
+              <div className="text-xs text-[#881337] font-semibold">รวมหักคะแนน (-)</div>
               <div className="text-2xl font-bold text-rose-700 mt-1">-{rangeTotalDemerit}</div>
             </div>
-            <div className="bg-white rounded-xl p-4 border border-emerald-200 shadow-xs">
-              <div className="text-xs text-slate-600 font-medium">คะแนนรวมสุทธิทั้งห้อง</div>
-              <div className={`text-2xl font-bold mt-1 ${rangeTotalNet >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+            <div className="bg-[#FFF9E2] rounded-[20px] p-4 border border-[#FFE69A] shadow-xs">
+              <div className="text-xs text-amber-900 font-semibold">คะแนนรวมสุทธิทั้งห้อง</div>
+              <div className={`text-2xl font-bold mt-1 ${rangeTotalNet >= 0 ? 'text-[#1e5c3a]' : 'text-rose-700'}`}>
                 {rangeTotalNet >= 0 ? `+${rangeTotalNet}` : rangeTotalNet}
               </div>
             </div>
           </div>
 
           {/* Cumulative Score Table (A4 Print & Word Export Optimized) */}
-          <div className="bg-white rounded-2xl border border-slate-100 shadow-xs overflow-hidden print:border-none print:shadow-none print:rounded-none">
+          <div className="bg-white rounded-[20px] border border-[#A7D8F5]/80 shadow-[0_6px_22px_rgba(167,216,245,0.16)] overflow-hidden print:border-none print:shadow-none print:rounded-none">
             <div className="overflow-x-auto print:overflow-visible">
               <table className="w-full min-w-[820px] print:min-w-0 print:w-full print:table-fixed text-left text-xs sm:text-sm border-collapse">
-                <thead className="bg-slate-50 text-slate-600 border-b border-slate-200 font-semibold print:bg-slate-100 print:text-black">
+                <thead className="bg-[#FFFCF4] text-[#334155] border-b border-[#A7D8F5]/60 font-semibold print:bg-slate-100 print:text-black">
                   <tr>
                     <th className="py-3 px-4 text-center w-20 whitespace-nowrap print:w-[9%] print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10pt]">อันดับ</th>
                     <th className="py-3 px-3 text-center w-16 whitespace-nowrap print:w-[7%] print:py-1.5 print:px-2 print:border print:border-slate-400 print:text-[10pt]">เลขที่</th>
@@ -1380,17 +1388,17 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
       {/* Official Signatures Section (Preview on screen and printed on paper) */}
       <div className="pt-8 mt-10 border-t border-slate-200/80 page-break-avoid print:mt-6 print:pt-4 print:border-t print:border-slate-300">
         {/* On-screen control bar over signatures */}
-        <div className="no-print flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-            <PenTool className="w-3.5 h-3.5 text-emerald-600" />
+        <div className="no-print flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#A7D8F5]/50">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#334155]">
+            <PenTool className="w-3.5 h-3.5 text-indigo-500" />
             <span>ส่วนลงนามท้ายเอกสารรายงาน (พิมพ์ท้ายกระดาษทุกรายงาน)</span>
           </div>
           <button
             type="button"
             onClick={() => setSignatureModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#334155] bg-[#EDE8FF] hover:bg-[#D8C9FF]/70 border border-[#D8C9FF] rounded-[14px] transition-colors shadow-2xs"
           >
-            <Edit2 className="w-3 h-3 text-emerald-600" />
+            <Edit2 className="w-3 h-3 text-indigo-600" />
             <span>แก้ไขชื่อและตำแหน่งผู้ลงนาม</span>
           </button>
         </div>
@@ -1398,8 +1406,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
         {/* 3 Signatures Layout */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center text-xs print:grid-cols-3 print:gap-4">
           {/* Signatory 1: ครูประจำชั้น */}
-          <div className="p-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/40 print:border-none print:bg-transparent print:p-0">
-            <div className="mb-6 font-medium text-slate-700 print:text-black">
+          <div className="p-4 rounded-[20px] border border-dashed border-[#A7D8F5] bg-[#FFFCF4] print:rounded-none print:border-none print:bg-transparent print:p-0">
+            <div className="mb-6 font-medium text-[#334155] print:text-black">
               ลงชื่อ ......................................................
             </div>
             <div className="font-bold text-slate-900 mb-1 print:text-black">
@@ -1414,8 +1422,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
           </div>
 
           {/* Signatory 2: หัวหน้ากลุ่มงานกิจการนักเรียน */}
-          <div className="p-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/40 print:border-none print:bg-transparent print:p-0">
-            <div className="mb-6 font-medium text-slate-700 print:text-black">
+          <div className="p-4 rounded-[20px] border border-dashed border-[#A7D8F5] bg-[#FFFCF4] print:rounded-none print:border-none print:bg-transparent print:p-0">
+            <div className="mb-6 font-medium text-[#334155] print:text-black">
               ลงชื่อ ......................................................
             </div>
             <div className="font-bold text-slate-900 mb-1 print:text-black">
@@ -1430,8 +1438,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
           </div>
 
           {/* Signatory 3: ผู้อำนวยการโรงเรียน */}
-          <div className="p-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/40 print:border-none print:bg-transparent print:p-0">
-            <div className="mb-6 font-medium text-slate-700 print:text-black">
+          <div className="p-4 rounded-[20px] border border-dashed border-[#A7D8F5] bg-[#FFFCF4] print:rounded-none print:border-none print:bg-transparent print:p-0">
+            <div className="mb-6 font-medium text-[#334155] print:text-black">
               ลงชื่อ ......................................................
             </div>
             <div className="font-bold text-slate-900 mb-1 print:text-black">
@@ -1450,29 +1458,33 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
 
       {/* Quick Action Modal for Individual View (➕ เพิ่มความดีได้เลย / ➖ หักคะแนนได้เลย) */}
       {quickActionModal && currentStudent && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
-            <div className={`px-6 py-4 text-white flex items-center justify-between ${
-              quickActionModal === 'merit' ? 'bg-emerald-600' : 'bg-rose-600'
-            }`}>
-              <h3 className="font-bold text-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+          <div className="w-full max-w-md bg-white rounded-[20px] shadow-xl border border-[#A7D8F5] overflow-hidden">
+            <div
+              className={`px-6 py-4 flex items-center justify-between border-b ${
+                quickActionModal === 'merit'
+                  ? 'bg-gradient-to-r from-[#B8E8CE] to-[#FFE69A] text-[#334155] border-[#B8E8CE]'
+                  : 'bg-gradient-to-r from-[#FFBFD3] to-[#FFD2B5] text-[#881337] border-[#FFBFD3]'
+              }`}
+            >
+              <h3 className="font-semibold text-sm sm:text-base">
                 {quickActionModal === 'merit' ? '⭐ บันทึกความดีทันที' : '⚠️ บันทึกการหักคะแนนทันที'}
               </h3>
               <button
                 onClick={() => setQuickActionModal(null)}
-                className="text-white/80 hover:text-white"
+                className="p-1 rounded-[10px] opacity-80 hover:opacity-100 hover:bg-white/60 transition-colors"
               >
                 ✕
               </button>
             </div>
 
             <form onSubmit={handleQuickSubmit} className="p-6 space-y-4">
-              <div className="p-3 bg-slate-50 rounded-xl text-xs text-slate-700">
+              <div className="p-3 bg-[#FFFCF4] border border-[#A7D8F5]/70 rounded-[12px] text-xs text-[#334155]">
                 นักเรียน: <strong>{currentStudent.student_name}</strong> (เลขที่ {currentStudent.student_no})
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[#334155] mb-1">
                   {quickActionModal === 'merit' ? 'พฤติกรรมความดี' : 'พฤติกรรมที่หักคะแนน'}
                 </label>
                 <input
@@ -1481,12 +1493,12 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
                   value={quickBehavior}
                   onChange={(e) => setQuickBehavior(e.target.value)}
                   placeholder="เช่น ช่วยเหลือเพื่อน, มาเรียนสาย"
-                  className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 text-sm bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[#334155] mb-1">
                   คะแนน (1 - 100)
                 </label>
                 <input
@@ -1495,24 +1507,24 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialStudentId }) =>
                   max={100}
                   value={quickScore}
                   onChange={(e) => setQuickScore(parseInt(e.target.value, 10) || 5)}
-                  className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 text-sm bg-[#FFFCF4] border border-[#A7D8F5] rounded-[12px] text-[#334155] focus:outline-none focus:ring-2 focus:ring-[#65C7F7]"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setQuickActionModal(null)}
-                  className="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-lg"
+                  className="px-4 py-2 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-[14px] min-h-[38px]"
                 >
                   ยกเลิก
                 </button>
                 <button
                   type="submit"
-                  className={`px-4 py-1.5 text-xs font-bold text-white rounded-lg shadow-sm ${
+                  className={`px-4 py-2 text-xs font-semibold rounded-[14px] shadow-xs border min-h-[38px] ${
                     quickActionModal === 'merit'
-                      ? 'bg-emerald-600 hover:bg-emerald-700'
-                      : 'bg-rose-600 hover:bg-rose-700'
+                      ? 'bg-[#B8E8CE] hover:bg-emerald-300 text-[#1e5c3a] border-emerald-300'
+                      : 'bg-[#FFBFD3] hover:bg-pink-300 text-[#881337] border-rose-300'
                   }`}
                 >
                   บันทึกคะแนน

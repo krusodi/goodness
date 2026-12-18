@@ -3,39 +3,83 @@
 @theme {
   --font-sans: 'Kanit', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  --color-pastel-baby-blue: #A7D8F5;
+  --color-pastel-sky-blue: #65C7F7;
+  --color-pastel-yellow: #FFE69A;
+  --color-pastel-pink: #FFBFD3;
+  --color-pastel-mint: #B8E8CE;
+  --color-pastel-lavender: #D8C9FF;
+  --color-pastel-peach: #FFD2B5;
+  --color-pastel-cream: #FFFCF4;
+  --color-ink-primary: #334155;
 }
 
 :root {
-  --app-bg: #f0fdf4;
-  --app-surface: #ffffff;
-  --app-text: #14532d;
-  --app-primary: #16a34a;
-  --app-secondary: #22c55e;
+  --app-bg: #FFFCF4;
+  --app-surface: #FFFFFF;
+  --app-text: #334155;
+  --app-primary: #65C7F7;
+  --app-secondary: #FFE69A;
   --app-font-size: 16px;
 }
 
 body {
   font-family: 'Kanit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--app-bg);
-  color: #1e293b;
+  font-weight: 400;
+  background-color: #FFFCF4;
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(167, 216, 245, 0.28) 0%, transparent 30%),
+    radial-gradient(circle at 92% 10%, rgba(255, 230, 154, 0.28) 0%, transparent 28%),
+    radial-gradient(circle at 85% 82%, rgba(255, 191, 211, 0.22) 0%, transparent 30%),
+    radial-gradient(circle at 12% 78%, rgba(184, 232, 206, 0.24) 0%, transparent 28%),
+    radial-gradient(#A7D8F5 0.9px, transparent 0.9px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 30px 30px;
+  color: #334155;
   font-size: var(--app-font-size);
   min-height: 100vh;
 }
 
+h1, h2, h3, h4 {
+  font-weight: 600;
+}
+
+button {
+  font-weight: 500;
+}
+
+@keyframes kawaii-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.kawaii-float {
+  animation: kawaii-float 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kawaii-float {
+    animation: none !important;
+  }
+}
+
 /* Custom scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #FFFCF4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #A7D8F5;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #65C7F7;
 }
 
 /* High-fidelity Print Stylesheet for Thai School Reports (A4 Standard) */
@@ -47,6 +91,7 @@ body {
 
   html, body {
     background-color: #ffffff !important;
+    background-image: none !important;
     color: #0f172a !important;
     font-size: 10.5pt !important;
     line-height: 1.35 !important;
